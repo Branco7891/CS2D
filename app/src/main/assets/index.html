@@ -1,0 +1,1861 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Corte Simples CS|2D v3.39</title>
+<style>
+:root{font-family:Arial,Helvetica,sans-serif;color-scheme:dark;background:#0b1220;color:#e5edf7}*{box-sizing:border-box}body{margin:0;background:#0b1220;color:#e5edf7}.wrap{max-width:1280px;margin:auto;padding:22px}h1,h2,h3,h4{color:#f1f5f9}h1{margin:0 0 5px}h2{font-size:18px;margin:0 0 14px}.sub,.note,.muted,.print-hint{color:#9aaabd;margin:0 0 20px}.panel{background:#151f2e;border:1px solid #29384b;border-radius:12px;padding:18px;margin-bottom:16px;box-shadow:0 3px 12px #0005}.fields{display:grid;grid-template-columns:repeat(4,minmax(120px,1fr));gap:12px}label{display:block;font-size:13px;font-weight:600;margin-bottom:5px}input[type=number],input[type=text],select,.quickbox{width:100%;padding:9px;border:1px solid #3a4b61;border-radius:7px;font-size:14px;background:#0d1726;color:#e5edf7}input[type=checkbox]{accent-color:#60a5fa}select{max-width:100%}.checks{display:flex;gap:20px;flex-wrap:wrap;margin-top:14px}.checks label{font-weight:400}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}button{touch-action:manipulation;min-height:42px;border:0;border-radius:7px;padding:10px 14px;background:#2563eb;color:#fff;cursor:pointer;font-weight:600}button.secondary{background:#334155;color:#f1f5f9}button.danger{background:#5b2630;color:#ffe4e6}button:hover{filter:brightness(1.12)}table{border-collapse:collapse;width:100%;min-width:650px}th,td{padding:8px;border-bottom:1px solid #334155;text-align:left;color:#dbe6f3}th{background:#202d3e;color:#f1f5f9;font-size:13px}td input[type=number]{min-width:85px}td input[type=text]{min-width:110px}.stats{display:flex;flex-wrap:wrap;gap:12px}.stat{background:#202d3e;color:#dbe6f3;border-radius:9px;padding:12px 16px;min-width:155px}.stat b{display:block;font-size:22px;margin-top:4px;color:#fff}.sheet{margin-top:20px;border-top:1px solid #334155;padding-top:15px}.sheet h3{margin:0 0 10px}.sheet svg{display:block;width:100%;height:auto;max-height:600px;border:1px solid #52647a;background:#f1f5f9}.quickbox{height:310px;min-height:310px;max-height:310px;overflow-y:scroll;overflow-x:hidden;scrollbar-gutter:stable;font:14px/1.5 Consolas,monospace;resize:none}.quickbox::placeholder{color:#a9bed7;opacity:1}.quick-help{margin-top:8px;border:1px solid #3a4b61;border-radius:7px;background:#0d1726;color:#e5edf7}.quick-help summary{padding:9px 11px;cursor:pointer;font-size:13px;font-weight:600;color:#bfdbfe}.quick-help-content{max-height:190px;overflow-y:auto;overflow-x:hidden;padding:10px 12px;border-top:1px solid #3a4b61;font:13px/1.55 Consolas,monospace;white-space:normal}.sheet-stock-input{width:100%;padding:10px 12px;border:2px solid #d69e36;border-radius:7px;background:#493817;color:#fff1bd;font:600 15px/1.4 Consolas,monospace;margin:0 0 10px}.sheet-stock-input::placeholder{color:#f5d58a;opacity:1}.quickbox{border:2px solid #3b82f6;background:linear-gradient(180deg,#142b43,#0d1726)}.note{font-size:13px;line-height:1.5}.error{color:#fca5a5;font-weight:600}.ok{color:#86efac}.muted{color:#9aaabd}.messages{padding:12px 15px;border-radius:8px;margin:12px 0;background:#493817;border:1px solid #8b6b2b;color:#ffedbd}.messages ul{margin:7px 0 0;padding-left:22px}.messages li{margin:4px 0}.messages.errorbox{background:#4a2028;border-color:#8f3b48;color:#ffe1e5}.messages.okbox{background:#173d31;border-color:#286b52;color:#d1fae5}
+.sheet-layout{display:flex;gap:16px;align-items:flex-start}.sheet-diagram{flex:1;min-width:0}.sheet-parts{width:310px;max-width:38%;font-size:13px}.sheet-parts h4{margin:0 0 7px}.sheet-parts table{min-width:0;font-size:12px;table-layout:auto}.sheet-parts th,.sheet-parts td{padding:5px 6px}.sheet-parts td:first-child{font-weight:700;white-space:nowrap}.sheet svg{max-height:600px}.print-hint{font-size:12px;margin-top:7px}
+/* O desenho mantém fundo claro para contraste; a interface usa tema escuro. */
+@media(max-width:720px){.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:12px}.stat{flex:1;min-width:130px}.sheet-layout{display:block}.sheet-parts{width:100%;max-width:100%;margin-top:12px}}
+@media print{@page{size:A4 portrait;margin:8mm}:root{color-scheme:light;background:#fff;color:#000}html,body{background:#fff!important;color:#000!important}.no-print,.actions{display:none!important}.panel{box-shadow:none;border:0;padding:0;margin:0;background:#fff}body{background:#fff;color:#000}.wrap{max-width:none;padding:0}.sheet{display:block!important;margin:0;padding:0;border:0;break-after:page;page-break-after:always;break-inside:avoid;page-break-inside:avoid;background:#fff}.sheet:last-of-type{break-after:auto;page-break-after:auto}.sheet h3{font-size:15pt;color:#000;margin:0 0 4mm}.sheet-layout{display:flex!important;flex-direction:row;gap:5mm;align-items:flex-start;width:100%}.sheet-diagram{display:block!important;width:64%;flex:0 0 64%;min-width:0}.sheet-parts{display:block!important;width:36%;flex:0 0 36%;max-width:36%;font-size:10pt;color:#000}.sheet-parts h4{font-size:12pt;color:#000;margin:0 0 2mm}.sheet-parts table{width:100%;min-width:0;font-size:9.5pt;table-layout:auto;border-collapse:collapse}.sheet-parts th,.sheet-parts td{padding:1.6mm 1.2mm;border-bottom:0.25mm solid #888;color:#000;overflow-wrap:anywhere}.sheet-parts th{font-size:9.5pt;background:#e8edf2!important;color:#000!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.sheet-parts td:first-child{font-weight:700;white-space:nowrap}.sheet svg{display:block!important;width:100%!important;max-width:100%!important;height:auto!important;max-height:160mm;min-height:35mm;object-fit:contain;border:0.3mm solid #777;background:#f1f5f9!important;overflow:visible;print-color-adjust:exact;-webkit-print-color-adjust:exact}.stats,.messages,.note{break-inside:avoid}#results>h2,#results>.messages,#results>.stats,#results>.note,.wrap>.note{display:none!important}.print-hint{display:none}}
+
+/* Correção de impressão: reserva espaço explícito para o desenho e para a lista.
+   O SVG recebe uma altura física fixa; preserveAspectRatio mantém a proporção da chapa. */
+@media print {
+  #results .sheet { display:block !important; width:100% !important; }
+  #results .sheet-layout {
+    display:grid !important;
+    grid-template-columns:minmax(0, 1.15fr) minmax(0, .85fr) !important;
+    gap:5mm !important;
+    align-items:start !important;
+    width:100% !important;
+  }
+  #results .sheet-diagram {
+    display:block !important;
+    width:auto !important;
+    min-width:0 !important;
+    max-width:none !important;
+    flex:none !important;
+    visibility:visible !important;
+  }
+  #results .sheet-diagram svg {
+    display:block !important;
+    visibility:visible !important;
+    width:100% !important;
+    height:155mm !important;
+    min-height:0 !important;
+    max-height:none !important;
+    object-fit:contain !important;
+    overflow:visible !important;
+    background:#f1f5f9 !important;
+    print-color-adjust:exact !important;
+    -webkit-print-color-adjust:exact !important;
+  }
+  #results .sheet-parts {
+    display:block !important;
+    width:auto !important;
+    max-width:none !important;
+    min-width:0 !important;
+    flex:none !important;
+    visibility:visible !important;
+    color:#000 !important;
+  }
+  #results .sheet-parts table { width:100% !important; min-width:0 !important; }
+  #results .sheet-parts th,
+  #results .sheet-parts td { color:#000 !important; }
+}
+
+
+/* Impressão em retrato: lista de dimensões dividida em duas colunas lado a lado. */
+.sheet-parts .dimension-columns {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:2mm;
+  align-items:start;
+}
+.sheet-parts .dimension-column {
+  min-width:0;
+  border-collapse:collapse;
+  width:100%;
+  table-layout:fixed;
+}
+/* v2.31 — mais espaço para Medidas e afastamento da coluna Qtd. */
+.sheet-parts .dimension-column th:nth-child(1),
+.sheet-parts .dimension-column td:nth-child(1) { width:23%; white-space:nowrap; }
+.sheet-parts .dimension-column th:nth-child(2),
+.sheet-parts .dimension-column td:nth-child(2) { width:55%; white-space:nowrap; }
+.sheet-parts .dimension-column th:nth-child(3),
+.sheet-parts .dimension-column td:nth-child(3) { width:22%; text-align:center; white-space:nowrap; }
+.sheet-parts .dimension-column th,
+.sheet-parts .dimension-column td {
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+.sheet-parts .dimension-column .piece-row td {
+  vertical-align:top;
+}
+@media print {
+  @page { size:A4 portrait; margin:8mm; }
+  .sheet-parts .dimension-columns { grid-template-columns:repeat(2,minmax(0,1fr))!important; gap:1.5mm!important; }
+  .sheet-parts .dimension-column { font-size:7pt!important; }
+  .sheet-parts .dimension-column th,
+  .sheet-parts .dimension-column td { padding:.8mm .5mm!important; line-height:1.15!important; }
+  .sheet-parts .dimension-column th { font-size:7pt!important; }
+  .sheet-parts h4 { font-size:10pt!important; }
+}
+
+
+/* Impressão A4 retrato: desenho sozinho em cima; lista em duas colunas abaixo. */
+@media print {
+  #results .sheet-layout {
+    display:flex !important;
+    flex-direction:column !important;
+    gap:2mm !important;
+    width:100% !important;
+  }
+  #results .sheet-diagram {
+    display:block !important;
+    width:100% !important;
+    max-width:100% !important;
+    flex:0 0 auto !important;
+  }
+  #results .sheet-diagram svg {
+    width:100% !important;
+    height:160mm !important;
+    min-height:160mm !important;
+    max-height:160mm !important;
+    object-fit:contain !important;
+  }
+  #results .sheet-parts {
+    display:block !important;
+    width:100% !important;
+    max-width:100% !important;
+    flex:0 0 auto !important;
+    margin-top:1mm !important;
+  }
+  #results .sheet-parts .dimension-columns {
+    display:grid !important;
+    grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+    gap:.8mm !important;
+    width:100% !important;
+  }
+  #results .sheet-parts .dimension-column {
+    width:100% !important;
+    table-layout:fixed !important;
+    font-size:8pt !important;
+  }
+  #results .sheet-parts .dimension-column th,
+  #results .sheet-parts .dimension-column td {
+    padding:.25mm .25mm !important;
+    font-size:6pt !important;
+    line-height:1.05 !important;
+    overflow-wrap:anywhere !important;
+  }
+  #results .sheet-parts h4 { font-size:9pt !important; margin:0 0 1mm !important; }
+}
+
+
+
+.unplaced-report{break-before:page;page-break-before:always}.unplaced-report table{min-width:0;font-size:12px}.unplaced-report th,.unplaced-report td{border:1px solid #94a3b8;padding:7px}.print-sheet-header{display:none}
+@media print{
+ .wrap>h1,.wrap>.sub{display:none!important}
+ .print-sheet-header{
+  display:block!important;
+  color:#000!important;
+  border-bottom:0.4mm solid #555;
+  padding-bottom:2.5mm;
+  margin-bottom:3mm;
+  break-after:avoid;
+  page-break-after:avoid;
+ }
+ .print-sheet-header .print-brand{font-size:17pt;font-weight:700;line-height:1.15}
+ .print-sheet-header .print-version{font-size:9pt;font-weight:400;margin-left:2mm}
+ .print-sheet-header .print-project{font-size:13pt;font-weight:700;margin-top:1.5mm}
+ .print-sheet-header .print-info{font-size:9pt;margin-top:1.5mm;color:#222!important}
+ .sheet h3{margin-top:0!important}
+}
+
+
+/* v2.31 — impressão: desenho primeiro e informações depois, ambos 30 mm acima. */
+@media print {
+  #results .sheet-layout {
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:stretch !important;
+    gap:2mm !important;
+    width:100% !important;
+    margin-top:0 !important;
+  }
+  #results .sheet-diagram {
+    order:1 !important;
+    width:100% !important;
+    max-width:100% !important;
+    flex:none !important;
+    margin-top:0 !important;
+  }
+  #results .sheet-diagram svg {
+    display:block !important;
+    width:100% !important;
+    height:160mm !important;
+    min-height:160mm !important;
+    max-height:160mm !important;
+    object-fit:contain !important;
+  }
+  #results .sheet-parts {
+    order:2 !important;
+    width:100% !important;
+    max-width:100% !important;
+    flex:none !important;
+    margin-top:0 !important;
+  }
+  #results .sheet-parts h4 {
+    margin-top:0 !important;
+  }
+  #results .sheet-parts .dimension-columns {
+    display:grid !important;
+    grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+  }
+}
+
+
+/* Ajustes exclusivos do navegador: evitar sobreposição no título e na lista.
+   As regras de impressão permanecem inalteradas. */
+@media screen {
+  #results .sheet-layout {
+    display:flex;
+    align-items:flex-start;
+    gap:18px;
+  }
+  #results .sheet-diagram {
+    flex:1 1 0;
+    min-width:0;
+  }
+  #results .sheet-parts {
+    flex:0 0 420px;
+    width:420px;
+    max-width:48%;
+    min-width:300px;
+    font-size:14px;
+  }
+  #results .sheet-parts h4 {
+    display:block;
+    font-size:16px !important;
+    line-height:1.4 !important;
+    font-weight:700;
+    white-space:normal;
+    overflow-wrap:break-word;
+    word-break:normal;
+    margin:0 0 12px !important;
+  }
+  #results .sheet-parts .dimension-columns {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    align-items:start;
+    gap:10px;
+    width:100%;
+  }
+  #results .sheet-parts .dimension-column {
+    width:100%;
+    min-width:0;
+    table-layout:fixed;
+    border-collapse:collapse;
+    font-size:13px;
+  }
+  #results .sheet-parts .dimension-column th,
+  #results .sheet-parts .dimension-column td {
+    padding:6px 5px;
+    line-height:1.35;
+    white-space:normal;
+    overflow-wrap:anywhere;
+    word-break:normal;
+    vertical-align:middle;
+  }
+  #results .sheet-parts .dimension-column th:nth-child(1),
+  #results .sheet-parts .dimension-column td:nth-child(1) { width:18%; }
+  #results .sheet-parts .dimension-column th:nth-child(2),
+  #results .sheet-parts .dimension-column td:nth-child(2) { width:60%; }
+  #results .sheet-parts .dimension-column th:nth-child(3),
+  #results .sheet-parts .dimension-column td:nth-child(3) { width:22%; text-align:center; }
+}
+@media screen and (max-width:900px) {
+  #results .sheet-layout { display:block; }
+  #results .sheet-parts {
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    margin-top:16px;
+  }
+  #results .sheet-parts .dimension-columns {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+@media screen and (max-width:520px) {
+  #results .sheet-parts .dimension-columns {
+    grid-template-columns:1fr;
+  }
+}
+
+
+.manual-workspace{margin-top:16px;padding:14px;border:1px solid #3a4b61;border-radius:10px;background:#0d1726}
+.manual-grid{display:grid;grid-template-columns:minmax(230px,300px) minmax(0,1fr);gap:14px;align-items:start}
+.manual-list{max-height:620px;overflow:auto;border:1px solid #334155;border-radius:8px;padding:8px;background:#111c2b}
+.manual-piece{touch-action:manipulation;min-height:54px;display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;margin:0 0 6px;background:#26364b;border:1px solid #40536b}
+.manual-piece.selected{outline:2px solid #60a5fa;background:#1e4166}
+
+.manual-board{position:relative;width:100%;min-width:0}
+.manual-board svg{position:relative;z-index:1}
+.manual-edge-btn{position:absolute;z-index:3;transform:translate(-50%,-50%);width:42px;height:38px;min-width:42px;padding:0!important;margin:0;border:2px solid #0b1220!important;border-radius:3px!important;background:#e2e8f0!important;color:#0b1220!important;font-size:23px;font-weight:700;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px #0008;touch-action:manipulation}
+.manual-edge-btn:active{background:#93c5fd!important}
+.manual-edge-btn:disabled{opacity:.35}
+.manual-edge-btn.active{background:#fbbf24!important}
+.manual-edge-btn span{pointer-events:none}
+@media(max-width:520px){.manual-edge-btn{width:36px;height:34px;min-width:36px;font-size:20px}}
+
+.manual-canvas{min-width:0}
+.manual-canvas svg{display:block;width:100%;height:auto;max-height:680px;background:#e2e8f0;border:1px solid #64748b;touch-action:none}
+.manual-help{font-size:13px;color:#a9bed7;line-height:1.5}
+.manual-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.manual-toolbar button{padding:8px 11px}
+.manual-status{min-height:22px;color:#bfdbfe;font-size:13px}
+.manual-sheet-select{max-width:240px}
+.manual-empty{padding:14px;color:#9aaabd;text-align:center}
+.manual-piece small{color:#cbd5e1}
+.manual-canvas .manual-hit{cursor:pointer}
+@media(max-width:800px){.manual-grid{grid-template-columns:1fr}.manual-list{max-height:260px}}
+
+
+/* Janela principal da montagem manual e seus três painéis internos */
+.android-landscape .manual-workspace{margin-top:12px;padding:9px;border:1px solid #52657d;border-radius:12px;background:#0b1421;box-shadow:0 5px 18px #0005}
+.android-landscape .manual-grid{display:grid;grid-template-columns:minmax(210px,min(36vw,340px)) minmax(0,1fr);gap:10px;align-items:stretch}
+.android-landscape .manual-controls-column{min-width:0;display:flex;flex-direction:column;gap:8px}
+.android-landscape .manual-panel{min-width:0;padding:8px;border:1px solid #33475f;border-radius:9px;background:#111c2b;box-shadow:inset 0 1px 3px #0005}
+.android-landscape .manual-panel h3{margin:0 0 7px;font-size:13px;color:#dbeafe}
+.android-landscape .manual-pieces-panel{display:flex;flex-direction:column;min-height:0}
+.android-landscape .manual-keypad-panel{flex:1;display:flex;flex-direction:column}
+.android-landscape .manual-keypad-panel .manual-keypad{flex:1}
+.android-landscape .manual-drawing-panel{display:flex;flex-direction:column;min-height:0}
+.android-landscape .manual-drawing-panel .manual-canvas{flex:1}
+/* Layout Android: paisagem fixa, painel de comandos à esquerda e chapa à direita */
+.android-landscape .manual-workspace{padding:9px;overflow:hidden}
+.android-landscape .manual-grid{grid-template-columns:minmax(210px,min(36vw,340px)) minmax(0,1fr);gap:10px;align-items:stretch}
+.android-landscape .manual-grid>div:first-child{min-width:0;display:flex;flex-direction:column}
+.android-landscape .manual-list{
+  display:flex;flex-direction:row;gap:8px;
+  height:clamp(88px, 17vh, 124px);max-height:none;
+  overflow-x:auto;overflow-y:hidden;white-space:nowrap;
+  -webkit-overflow-scrolling:touch;scrollbar-width:thin;padding:7px;
+}
+.android-landscape .manual-piece{
+  flex:0 0 clamp(145px, 18vw, 195px);width:clamp(145px, 18vw, 195px);
+  height:100%;min-height:0;margin:0;white-space:normal;
+}
+.android-landscape .manual-keypad{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-rows:repeat(3, minmax(38px, 1fr)) minmax(38px, 1fr);
+  gap:5px;margin-top:7px;padding:6px;
+  border:1px solid #334155;border-radius:9px;
+  background:linear-gradient(145deg,#111c2b,#0b1421);
+  box-shadow:inset 0 2px 6px #0008;
+}
+.android-landscape .manual-key{
+  position:relative;min-width:0;min-height:38px;height:auto;
+  padding:3px 2px;margin:0;border:1px solid #52657d;border-radius:7px;
+  background:linear-gradient(160deg,#34465d,#243449 60%,#1b293b);
+  color:#f1f5f9;display:grid;grid-template-columns:20px minmax(0,1fr);
+  grid-template-rows:1fr auto;align-items:center;justify-items:center;
+  column-gap:2px;box-shadow:0 2px 0 #0a111c,0 3px 4px #0006;
+  touch-action:manipulation;user-select:none;-webkit-user-select:none;
+}
+.android-landscape .manual-key .manual-key-number{
+  grid-column:1;grid-row:1/3;font-size:17px;font-weight:800;color:#dbeafe;
+}
+.android-landscape .manual-key svg{
+  grid-column:2;grid-row:1;width:18px;height:18px;fill:none;stroke:currentColor;
+  stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+}
+.android-landscape .manual-key small{
+  grid-column:1/3;grid-row:2;font-size:clamp(7px,1.1vw,9px);line-height:1.05;
+  font-weight:650;text-align:center;white-space:normal;color:#e2e8f0;
+}
+.android-landscape .manual-key:active{background:#31577d;transform:translateY(1px)}
+.android-landscape .manual-key:disabled{opacity:.35;filter:grayscale(.7)}
+.android-landscape .manual-key[data-wide="true"]{grid-column:1/span 2;grid-template-columns:24px minmax(0,1fr)}
+.android-landscape .manual-key[data-wide="true"] .manual-key-number{font-size:21px}
+.android-landscape .manual-help{display:none}
+.android-landscape .manual-canvas{min-width:0;width:100%}
+.android-landscape .manual-board{width:100%;max-height:calc(100vh - 150px);overflow:auto}
+.android-landscape .manual-canvas svg{max-height:calc(100vh - 190px);object-fit:contain}
+.android-landscape .manual-status{font-size:13px;line-height:1.25;padding:3px 0;min-height:18px}
+.android-landscape .manual-edge-btn{display:none!important}
+.android-landscape .manual-toolbar{gap:6px;flex-wrap:wrap;margin:7px 0}
+.android-landscape .manual-toolbar button{min-height:36px;padding:6px 9px}
+@media (orientation:landscape) and (max-width:700px){
+  .android-landscape .manual-workspace{padding:7px}
+  .android-landscape .manual-grid{grid-template-columns:minmax(185px,34vw) minmax(0,1fr);gap:8px}
+  .android-landscape .manual-list{height:clamp(76px,16vh,100px);gap:6px;padding:5px}
+  .android-landscape .manual-piece{flex-basis:145px;width:145px;padding:5px;font-size:12px}
+  .android-landscape .manual-keypad{gap:4px;padding:5px;grid-template-rows:repeat(3,minmax(34px,1fr)) minmax(34px,1fr)}
+  .android-landscape .manual-key{min-height:34px;padding:2px 1px;grid-template-columns:16px minmax(0,1fr)}
+  .android-landscape .manual-key .manual-key-number{font-size:15px}
+  .android-landscape .manual-key svg{width:15px;height:15px}
+  .android-landscape .manual-key small{font-size:7px}
+  .android-landscape .manual-board{max-height:calc(100vh - 125px)}
+  .android-landscape .manual-canvas svg{max-height:calc(100vh - 165px)}
+}
+@media (orientation:landscape) and (max-height:520px){
+  .android-landscape .manual-list{height:76px}
+  .android-landscape .manual-keypad{grid-template-rows:repeat(3,34px) 34px}
+  .android-landscape .manual-board{max-height:calc(100vh - 105px)}
+  .android-landscape .manual-canvas svg{max-height:calc(100vh - 145px)}
+}
+
+</style>
+</head>
+<body class="android-landscape">
+<div class="wrap">
+<h1>Corte Simples CS|2D <small style="font-size:14px;color:#64748b">v3.39</small></h1>
+<p class="sub">Planos de corte de chapas retangulares • medidas em milímetros • funcionamento offline</p>
+<section class="panel no-print">
+ <div class="fields">
+  <div style="grid-column:span 2"><label for="projectName">Nome do projeto</label><input id="projectName" type="text" placeholder="Digite o nome do projeto"></div>
+ </div>
+ <div class="actions">
+  <button type="button" id="saveProject" class="secondary">Salvar projeto</button>
+  <button type="button" id="openProject" class="secondary">Abrir projeto</button>
+  <input type="file" id="projectFile" accept=".json,application/json" style="display:none">
+ </div>
+ <p id="projectStatus" class="note" aria-live="polite"></p>
+</section>
+<section class="panel no-print">
+<h2>1. Configuração da chapa</h2>
+<div class="fields">
+ <div><label for="sw">Largura (mm)</label><input id="sw" type="number" min="1" step="any" value="2750"></div>
+ <div><label for="sh">Altura (mm)</label><input id="sh" type="number" min="1" step="any" value="1850"></div>
+ <div><label for="optimizationStrategy">Otimização</label><select id="optimizationStrategy"><option value="width" selected>Largura</option><option value="height">Altura</option><option value="optimized">Otimizada</option></select></div>
+ <div><label for="kerf">Espessura do corte (mm)</label><input id="kerf" type="number" min="0" step="any" value="3"></div>
+ <div><label for="margin">Margem em cada borda (mm)</label><input id="margin" type="number" min="0" step="any" value="5"></div>
+ <div><label for="fontMin">Tamanho mínimo da fonte no desenho</label><select id="fontMin"><option value="40" selected>40 — pequeno</option><option value="50">50 — razoável</option><option value="54">54</option><option value="60">60 — confortável</option><option value="70">70 — grande</option></select></div>
+ <div><label for="partsFont">Tamanho da fonte em Peças deste plano</label><select id="partsFont">
+  <option value="8" selected>8 pt</option>
+  <option value="9">9 pt</option>
+  <option value="10">10 pt</option>
+ </select></div>
+</div>
+<div class="checks">
+ <label><input id="colorPieces" type="checkbox" checked> Colorir peças no desenho</label>
+</div>
+<p class="note">Padrão adotado: o veio da chapa de MDF fica sempre no sentido da largura (horizontal). Largura prioriza agrupar peças por larguras iguais ou próximas; Altura prioriza alturas iguais ou próximas. Ambas respeitam o veio obrigatório, alinhando-o à largura da chapa. Otimizada testa as duas orientações e ignora o veio.</p>
+<div class="actions">
+ <button type="button" id="saveSheetSettings" class="secondary">Salvar configurações de chapa</button>
+ <button type="button" id="restoreSheetDefaults" class="secondary">Restaurar padrões</button>
+
+
+</div>
+<p id="sheetSettingsStatus" class="note" aria-live="polite"></p>
+</section>
+<section class="panel no-print">
+<h2>2. Cadastro rápido</h2>
+<p class="note">A primeira linha informa o estoque de chapas. Cada dimensão cadastrada representa uma chapa disponível. Nas linhas seguintes, cadastre as peças.</p>
+<label for="sheetStock">Chapas disponíveis — primeira linha</label>
+<input id="sheetStock" class="sheet-stock-input" type="text" placeholder="Ex.: 2 1850x2750v 1600xv1300 | Vazio: usa a configuração da chapa e adiciona chapas automaticamente.">
+<label for="quickPieces">Peças — uma por linha</label>
+<textarea id="quickPieces" class="quickbox" placeholder="Digite ou cole as peças, uma por linha. Consulte as instruções abaixo."></textarea>
+<details class="quick-help">
+ <summary>Instruções e exemplos de cadastro</summary>
+ <div class="quick-help-content">Cadastre as peças por linha. A primeira linha do campo Chapas disponíveis é reservada às chapas. O veio das chapas de MDF é considerado sempre na largura (horizontal).<br><br>PEÇAS AVULSAS:<br>QUANTIDADE DIMENSÕES FITAMENTO DESCRIÇÃO<br><br>Exemplos:<br>10 250x450v 2f1 Lateral de Gaveta<br>1 600x300 Prateleira<br>4 400x120 1f2 Travessa<br><br>GRUPO COM MULTIPLICADOR:<br>Abra o grupo informando a quantidade de repetições, seguida de { e de uma descrição opcional.<br>Digite as peças do grupo nas linhas seguintes e finalize com } em uma linha separada.<br><br>Exemplo:<br>3{ Cozinha<br>2 600x800v 2f2 Porta<br>1 400x800 Lateral<br>}<br><br>Neste exemplo, todas as peças entre { e } serão repetidas 3 vezes.<br>A descrição “Cozinha” serve apenas para identificar visualmente o grupo no cadastro; não aparece no relatório nem na impressão.<br>Não abra um novo grupo antes de fechar o anterior.<br>Com a opção “Colorir peças no desenho” ativada, cada grupo recebe uma cor diferente. A paleta tem 24 cores; depois disso, as cores começam a se repetir.<br><br>REGRAS:<br>- QUANTIDADE: primeiro campo da peça; se omitida, será considerada 1.<br>- DIMENSÕES: largura x altura em milímetros. Aceita x, X ou ×. O V junto a uma dimensão indica o veio.<br>- FITAMENTO: opcional; use 1f2, 2f1 ou 2f2. O primeiro número indica as bordas da primeira dimensão e o segundo, da segunda.<br>- DESCRIÇÃO DA PEÇA: opcional; fica no final da linha.</div>
+</details>
+<div class="actions no-print">
+ <button id="optimize" type="button">Otimizar plano de corte</button>
+ <button id="manualStart" type="button" class="secondary">Montar plano manualmente</button>
+ <button id="editOptimization" type="button" class="secondary" disabled>Editar otimização</button>
+ <button type="button" id="print" class="secondary">Imprimir plano</button>
+ <button type="button" id="clearQuick" class="danger">Limpar cadastro</button>
+
+</div>
+</div>
+<p id="quickStatus" class="note" aria-live="polite"></p>
+
+<table style="display:none" aria-hidden="true"><tbody id="pieces"></tbody></table>
+</section>
+<section class="panel" id="results"><h2>3. Resultado do plano de corte</h2><p class="muted">A otimização está sendo reconstruída. O cadastro está disponível.</p></section>
+<p class="note"></p>
+</div>
+<script>
+(function(){'use strict';
+var body=document.getElementById('pieces'),result=document.getElementById('results');
+function el(id){return document.getElementById(id)}
+function resetOptimization(){
+ lastPlan=null;if(el('editOptimization'))el('editOptimization').disabled=true;
+ result.innerHTML='<h2>3. Resultado do plano de corte</h2><p class="muted">A otimização está sendo reconstruída. Seu cadastro permanece disponível.</p>';
+}
+var configFields=['sw','sh','optimizationStrategy','kerf','margin','fontMin','partsFont','colorPieces'];
+for(var cf=0;cf<configFields.length;cf++){
+ (function(id){
+  var field=el(id);
+  field.addEventListener(field.type==='checkbox'||field.tagName==='SELECT'?'change':'input',resetOptimization);
+ })(configFields[cf]);
+}
+var lastPlan=null;
+var SHEET_SETTINGS_KEY='cs2d_sheet_settings_v1';
+function readSheetSettings(){
+ var data={};
+ for(var i=0;i<configFields.length;i++){
+  var id=configFields[i],field=el(id);
+  data[id]=field.type==='checkbox'?field.checked:field.value;
+ }
+ return data;
+}
+function applySheetSettings(data){
+ if(!data||typeof data!=='object')return false;
+ for(var i=0;i<configFields.length;i++){
+  var id=configFields[i],field=el(id);
+  if(!Object.prototype.hasOwnProperty.call(data,id))continue;
+  if(field.type==='checkbox')field.checked=!!data[id];
+  else if(data[id]!==null&&data[id]!==undefined)field.value=String(data[id]);
+ }
+ resetOptimization();
+ return true;
+}
+el('saveSheetSettings').onclick=function(){
+ var status=el('sheetSettingsStatus');
+ try{
+  localStorage.setItem(SHEET_SETTINGS_KEY,JSON.stringify(readSheetSettings()));
+  status.className='note ok';
+  status.textContent='Configurações da chapa salvas neste dispositivo. Elas serão carregadas automaticamente na próxima abertura.';
+ }catch(e){
+  status.className='note error';
+  status.textContent='Não foi possível salvar as configurações neste dispositivo: '+e.message;
+ }
+};
+el('restoreSheetDefaults').onclick=function(){
+ if(!window.confirm('Restaurar as configurações originais da chapa? As configurações salvas anteriormente serão substituídas.'))return;
+ var defaults={
+  sw:'2750',sh:'1850',optimizationStrategy:'width',kerf:'3',margin:'5',
+  fontMin:'40',partsFont:'8',colorPieces:true
+ };
+ applySheetSettings(defaults);
+ var status=el('sheetSettingsStatus');
+ try{
+  localStorage.setItem(SHEET_SETTINGS_KEY,JSON.stringify(readSheetSettings()));
+  status.className='note ok';
+  status.textContent='Configurações padrão restauradas e salvas neste dispositivo.';
+ }catch(e){
+  status.className='note error';
+  status.textContent='Padrões restaurados nesta sessão, mas não foi possível salvá-los: '+e.message;
+ }
+};
+try{
+ var savedSheetSettings=localStorage.getItem(SHEET_SETTINGS_KEY);
+ if(savedSheetSettings){
+  applySheetSettings(JSON.parse(savedSheetSettings));
+  el('sheetSettingsStatus').className='note ok';
+  el('sheetSettingsStatus').textContent='Configurações salvas anteriormente carregadas.';
+ }
+}catch(e){
+ el('sheetSettingsStatus').className='note error';
+ el('sheetSettingsStatus').textContent='Não foi possível carregar as configurações salvas.';
+}
+var sheetInventory=[];
+var autoAddSheets=false;
+function valid(n){return Number.isFinite(n)}
+function num(v){return Number(v)}
+function fmt(n){return n.toLocaleString('pt-BR',{maximumFractionDigits:2})}
+ function formatListMeasure(v){return String(Math.round(Number(v)||0));}
+function fmtMeasure(n){return n.toLocaleString('pt-BR',{useGrouping:false,maximumFractionDigits:2})}
+function addRow(name,w,h,q,grainAxis,tapeW,tapeH,groupId){var tr=document.createElement('tr');tr.innerHTML='<td><input class="name" type="text" aria-label="Nome da peça"></td><td><input class="w" type="number" min="0.01" step="any" aria-label="Largura"></td><td><input class="h" type="number" min="0.01" step="any" aria-label="Altura"></td><td><input class="q" type="number" min="1" step="1" aria-label="Quantidade"></td><td><select class="grainAxis" aria-label="Sentido do veio"><option value="">Livre</option><option value="w">Largura</option><option value="h">Altura</option></select></td><td><input class="tapeW" type="hidden"><input class="tapeH" type="hidden"><button type="button" class="danger remove">Excluir</button></td>';body.appendChild(tr);tr.dataset.groupId=groupId==null?'':String(groupId);tr.querySelector('.name').value=name||'';tr.querySelector('.w').value=w||'';tr.querySelector('.h').value=h||'';tr.querySelector('.q').value=q||1;tr.querySelector('.grainAxis').value=grainAxis==='w'||grainAxis==='h'?grainAxis:'';tr.querySelector('.tapeW').value=tapeW||0;tr.querySelector('.tapeH').value=tapeH||0;tr.querySelector('.remove').onclick=function(){tr.remove()}}
+function parseSheetLine(line,lineNo){var tokens=line.trim().split(/\s+/),arr=[],pendingQty=null;for(var i=0;i<tokens.length;i++){var t=tokens[i],m=t.match(/^([Vv])?(\d+(?:[.,]\d+)?)([Vv])?\s*[xX×]\s*([Vv])?(\d+(?:[.,]\d+)?)([Vv])?$/);if(!m){if(/^\d+$/.test(t)&&pendingQty===null){pendingQty=parseInt(t,10);if(pendingQty<1||pendingQty>10000)throw Error('Linha '+lineNo+': quantidade de chapas inválida.');continue;}throw Error('Linha '+lineNo+': formato de chapa inválido. Use, por exemplo, 2 1850x2750v ou 1850x2750v 2.');}var mw=!!(m[1]||m[3]),mh=!!(m[4]||m[6]);if(mw&&mh)throw Error('Linha '+lineNo+': indique o veio em apenas uma dimensão.');var w=Number(m[2].replace(',','.')),h=Number(m[5].replace(',','.'));if(!(w>0&&h>0&&valid(w)&&valid(h)))throw Error('Linha '+lineNo+': dimensões de chapa inválidas.');var qty=pendingQty||1;if(i+1<tokens.length&&/^\d+$/.test(tokens[i+1])){if(pendingQty!==null)throw Error('Linha '+lineNo+': informe a quantidade apenas uma vez.');qty=parseInt(tokens[++i],10);}for(var q=0;q<qty;q++)arr.push({sw:w,sh:h,sheetGrain:'w'});pendingQty=null;}if(pendingQty!==null)throw Error('Linha '+lineNo+': quantidade sem dimensão de chapa.');if(!arr.length)throw Error('Informe as dimensões das chapas.');return arr}
+function parsePieceLine(line,lineNo){
+ var tokens=line.trim().split(/\s+/),qty=1,dim=null,fit=null,desc=[],pos=0;
+ /* Padrão único: QUANTIDADE DIMENSÕES FITAMENTO DESCRIÇÃO.
+    Quantidade e fitamento podem ser omitidos; os campos nunca mudam de posição. */
+ if(/^\d+$/.test(tokens[pos])){
+  qty=parseInt(tokens[pos],10);pos++;
+  if(!Number.isSafeInteger(qty)||qty<1||qty>10000)throw Error('Linha '+lineNo+': quantidade inválida. Informe a quantidade primeiro.');
+ }
+ if(pos>=tokens.length||!/^[Vv]?\d+(?:[.,]\d+)?[Vv]?\s*[xX×]\s*[Vv]?\d+(?:[.,]\d+)?[Vv]?$/.test(tokens[pos])){
+  throw Error('Linha '+lineNo+': use somente QUANTIDADE DIMENSÕES FITAMENTO DESCRIÇÃO. Exemplo: 2 250x450v 1f2 Lateral.');
+ }
+ dim=tokens[pos++];
+ if(pos<tokens.length&&/^[12][fF][12]$/.test(tokens[pos]))fit=tokens[pos++];
+ else if(pos<tokens.length&&/^\d+[fF]\d+$/.test(tokens[pos]))throw Error('Linha '+lineNo+': fitamento inválido. Use 1f2, 2f1 ou 2f2, sempre depois das dimensões.');
+ for(;pos<tokens.length;pos++){
+  if(/^[12][fF][12]$/.test(tokens[pos])||/^\d+[fF]\d+$/.test(tokens[pos]))throw Error('Linha '+lineNo+': o fitamento deve vir imediatamente depois das dimensões e antes da descrição.');
+  if(/^\d+$/.test(tokens[pos]))throw Error('Linha '+lineNo+': a quantidade deve ser o primeiro campo.');
+  if(/^[Vv]?\d+(?:[.,]\d+)?[Vv]?\s*[xX×]\s*[Vv]?\d+(?:[.,]\d+)?[Vv]?$/.test(tokens[pos]))throw Error('Linha '+lineNo+': informe as dimensões somente uma vez e antes do fitamento e da descrição.');
+  desc.push(tokens[pos]);
+ }
+ var dm=dim.match(/^([Vv])?(\d+(?:[.,]\d+)?)([Vv])?\s*[xX×]\s*([Vv])?(\d+(?:[.,]\d+)?)([Vv])?$/);
+ if((dm[1]||dm[3])&&(dm[4]||dm[6]))throw Error('Linha '+lineNo+': use V em apenas uma dimensão.');
+ var w=Number(dm[2].replace(',','.')),h=Number(dm[5].replace(',','.'));
+ if(!valid(w)||!valid(h)||w<=0||h<=0)throw Error('Linha '+lineNo+': dimensões inválidas.');
+ var fw=fit?parseInt(fit.charAt(0),10):0,fh=fit?parseInt(fit.charAt(2),10):0;
+ return {name:desc.join(' ').trim().replace(/^[-–—]\s*/,''),w:w,h:h,q:qty,grainAxis:(dm[1]||dm[3])?'w':((dm[4]||dm[6])?'h':''),tapeW:fw,tapeH:fh};
+}
+function parseQuick(){var stock=el('sheetStock').value.trim(),lines=el('quickPieces').value.split(/\r?\n/),sheet=null,items=[],errors=[],projectMultiplier=null,projectGroupId=0,projectItems=[];autoAddSheets=!stock;if(!stock){var sw=el('sw').value.trim(),sh=el('sh').value.trim(),grain='w';if(!sw||!sh)throw Error('Informe as dimensões da chapa na configuração ou no campo Chapas disponíveis.');stock=sw+(grain==='w'?'v':'')+'x'+(grain==='h'?'v':'')+sh}try{sheet=parseSheetLine(stock,1)}catch(e){errors.push(e.message)}for(var i=0;i<lines.length;i++){var line=lines[i].trim();if(!line||/^Como cadastrar:/i.test(line))continue;if(/^\d+\s*\{(?:\s+.*)?$/.test(line)){if(projectMultiplier!==null){errors.push('Linha '+(i+1)+': não é permitido abrir um multiplicador dentro de outro.');continue;}projectMultiplier=parseInt(line.match(/^\d+/)[0],10);projectItems=[];if(!Number.isSafeInteger(projectMultiplier)||projectMultiplier<1||projectMultiplier>10000){errors.push('Linha '+(i+1)+': multiplicador inválido.');projectMultiplier=null;}continue;}if(line==='}'){if(projectMultiplier===null){errors.push('Linha '+(i+1)+': fechamento } sem um multiplicador aberto.');continue;}/* Expande o multiplicador copiando o projeto inteiro. Cada cópia recebe seu próprio groupId e mantém as quantidades originais das linhas. */for(var copy=0;copy<projectMultiplier;copy++){var newGroupId=++projectGroupId;for(var pi=0;pi<projectItems.length;pi++){var cloned={};for(var prop in projectItems[pi])if(Object.prototype.hasOwnProperty.call(projectItems[pi],prop))cloned[prop]=projectItems[pi][prop];cloned.groupId=newGroupId;items.push(cloned);}}projectMultiplier=null;projectItems=[];continue;}if(/^Como cadastrar:/i.test(line))break;try{var item=parsePieceLine(line,i+1);if(projectMultiplier!==null){if(item.q>10000)throw Error('Linha '+(i+1)+': quantidade do projeto ultrapassa 10.000 peças.');projectItems.push(item)}else items.push(item)}catch(e){errors.push(e.message)}}if(projectMultiplier!==null)errors.push('Falta fechar o grupo do projeto com }.');if(errors.length)throw Error(errors.join(' '));if(!items.length)throw Error('Digite pelo menos uma peça após a linha das chapas.');return {sheet:sheet,items:items}}function loadQuick(){try{var data=parseQuick(),total=0;for(var i=0;i<data.items.length;i++)total+=data.items[i].q;if(total>10000)throw Error('O limite de 10.000 peças seria ultrapassado.');sheetInventory=data.sheet;body.innerHTML='';for(var j=0;j<data.items.length;j++)addRow(data.items[j].name,data.items[j].w,data.items[j].h,data.items[j].q,data.items[j].grainAxis,data.items[j].tapeW,data.items[j].tapeH,data.items[j].groupId);el('sw').value=sheetInventory[0].sw;el('sh').value=sheetInventory[0].sh;el('quickStatus').className='note ok';el('quickStatus').textContent=sheetInventory.length+' chapa(s) cadastrada(s) e '+total+' peça(s) importadas.'+(autoAddSheets?' Serão adicionadas novas chapas automaticamente quando necessário.':' Estoque limitado às chapas informadas.');return true}catch(e){el('quickStatus').className='note error';el('quickStatus').textContent=e.message;return false}}
+el('clearQuick').onclick=function(){lastPlan=null;el('editOptimization').disabled=true;el('sheetStock').value='';el('quickPieces').value='';body.innerHTML='';sheetInventory=[];autoAddSheets=false;el('quickStatus').textContent='Cadastro limpo.';el('quickStatus').className='note';result.innerHTML='<h2>3. Resultado do plano de corte</h2><p class="muted">Cadastro limpo.</p>'};
+el('optimize').onclick=function(){
+ var button=el('optimize');
+ try{
+  button.disabled=true;button.textContent='Otimizando...';
+  /* O cadastro rápido é a fonte principal: importar as peças e chapas antes de ler a lista interna. */
+  if(!loadQuick())return;
+  var c=read(),packed=optimizePacking(c);
+  lastPlan={c:c,packed:packed};el('editOptimization').disabled=false;
+  render(c,packed);
+  var status='Otimização concluída: '+(packed.sheets.length)+' chapa(s), '+(c.list.length-packed.unplaced.length)+' peça(s) posicionadas';
+  if(packed.unplaced.length)status+=' e '+packed.unplaced.length+' não posicionada(s).';
+  else status+='.';
+  el('quickStatus').className=packed.unplaced.length?'note error':'note ok';
+  el('quickStatus').textContent=status;
+ }catch(e){
+  el('quickStatus').className='note error';
+  el('quickStatus').textContent=e.message;
+ }finally{
+  button.disabled=false;button.textContent='Otimizar plano de corte';
+ }
+};
+
+var manualState=null;
+function manualPieceCopy(p){
+ return {name:p.name,w:p.w,h:p.h,sourceW:p.w,sourceH:p.h,sourceGrainAxis:p.grainAxis||'',
+  sourceTapeW:p.tapeW||0,sourceTapeH:p.tapeH||0,tapeW:p.tapeW||0,tapeH:p.tapeH||0,
+  grainAxis:p.grainAxis||'',cutDirection:p.cutDirection||'',groupId:p.groupId||'',index:p.index,id:p.id};
+}
+function manualStart(){
+ try{
+  if(!loadQuick())return;
+  var c=read();
+  manualState={c:c,available:c.list.map(manualPieceCopy),dimensionOrder:manualBuildDimensionOrder(c.list),dimensionRepresentatives:manualBuildDimensionRepresentatives(c.list),sheets:[],sheetIndex:0,selected:null,selectedPlaced:null,selectedPlacedIds:[],referencePlacedId:null,history:[]};
+  for(var i=0;i<c.inventory.length;i++)manualState.sheets.push(newPackingSheet(c.inventory[i],c,i));
+  if(!manualState.sheets.length)manualState.sheets.push(newPackingSheet({sw:c.sw,sh:c.sh,sheetGrain:'w'},c,0));
+  renderManual();
+  el('quickStatus').className='note ok';
+  el('quickStatus').textContent='Modo manual iniciado: chapas vazias e todas as peças disponíveis.';
+ }catch(e){
+  el('quickStatus').className='note error';
+  el('quickStatus').textContent=e.message;
+ }
+}
+
+function manualEditOptimization(){
+ if(!lastPlan)return;
+ try{
+  var c=lastPlan.c,packed=lastPlan.packed;
+  manualState={c:c,available:(packed.unplaced||[]).map(function(p){return manualPieceCopy(p)}),dimensionOrder:manualBuildDimensionOrder(c.list),dimensionRepresentatives:manualBuildDimensionRepresentatives(c.list),
+   sheets:packed.sheets.map(function(sh,si){
+    var copy={sw:sh.sw,sh:sh.sh,sheetGrain:sh.sheetGrain||'w',stockIndex:sh.stockIndex==null?si:sh.stockIndex,
+     placed:sh.placed.map(function(p){return Object.assign({},p)}) ,free:[]};
+    return copy;
+   }),sheetIndex:0,selected:null,selectedPlaced:null,selectedPlacedIds:[],referencePlacedId:null,history:[],editing:true};
+  if(!manualState.sheets.length){
+   for(var i=0;i<c.inventory.length;i++)manualState.sheets.push(newPackingSheet(c.inventory[i],c,i));
+  }
+  manualState.sheets.forEach(manualRebuildFreeRects);
+  renderManual();
+  el('quickStatus').className='note ok';
+  el('quickStatus').textContent='Edição iniciada: o plano existente foi carregado. Faça os ajustes e finalize novamente.';
+ }catch(e){
+  manualState=null;el('quickStatus').className='note error';el('quickStatus').textContent=e.message;
+ }
+}
+
+function manualCurrentSheet(){return manualState.sheets[manualState.sheetIndex]}
+function manualMessage(msg){
+ var node=el('manualStatus');if(node)node.textContent=msg;
+}
+function manualSnapshot(){
+ manualState.history.push({
+  available:manualState.available.map(function(p){return Object.assign({},p)}),
+  dimensionOrder:(manualState.dimensionOrder||[]).slice(),
+  dimensionRepresentatives:Object.assign({},manualState.dimensionRepresentatives||{}),
+  sheets:manualState.sheets.map(function(s){return {sw:s.sw,sh:s.sh,sheetGrain:s.sheetGrain,stockIndex:s.stockIndex,placed:s.placed.map(function(p){return Object.assign({},p)})}}),
+  sheetIndex:manualState.sheetIndex
+ });
+ if(manualState.history.length>100)manualState.history.shift();
+}
+function manualColor(p){
+ // No modo manual, as peças permanecem neutras; a seleção usa azul escuro.
+ return '#ffffff';
+}
+function manualDimensionKey(piece){
+ var a=Math.min(Number(piece.w),Number(piece.h)),b=Math.max(Number(piece.w),Number(piece.h));
+ return fmt(a)+' × '+fmt(b)+' mm';
+}
+function manualBuildDimensionOrder(pieces){
+ var order=[];
+ for(var i=0;i<(pieces||[]).length;i++){
+  var key=manualDimensionKey(pieces[i]);
+  if(order.indexOf(key)<0)order.push(key);
+ }
+ return order;
+}
+function manualBuildDimensionRepresentatives(pieces){
+ var representatives={};
+ for(var i=0;i<(pieces||[]).length;i++){
+  var key=manualDimensionKey(pieces[i]);
+  if(!representatives[key])representatives[key]=Object.assign({},pieces[i]);
+ }
+ return representatives;
+}
+function manualAvailableDimensionCount(piece){
+ var key=manualDimensionKey(piece),count=0;
+ for(var i=0;i<manualState.available.length;i++){
+  if(manualDimensionKey(manualState.available[i])===key)count++;
+ }
+ return count;
+}
+function manualRenderSvg(){
+ var sh=manualCurrentSheet(),c=manualState.c,sw=sh.sw,hh=sh.sh,svg='<svg id="manualSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+(sw+360)+' '+(hh+360)+'" preserveAspectRatio="xMidYMid meet">';
+ svg+='<g transform="translate(180 180)"><rect x="0" y="0" width="'+sw+'" height="'+hh+'" fill="#cbd5e1" stroke="#334155" stroke-width="3"/>';
+ svg+='<rect x="'+c.margin+'" y="'+c.margin+'" width="'+(sw-2*c.margin)+'" height="'+(hh-2*c.margin)+'" fill="#fff" stroke="#64748b" stroke-width="2"/>';
+ for(var i=0;i<sh.placed.length;i++){
+  var p=sh.placed[i],isSel=(manualState.selectedPlacedIds||[]).indexOf(p.id)>=0||manualState.selectedPlaced===p.id;
+  var fill=isSel?'#173b73':'#ffffff',stroke=isSel?'#0b2850':'#334155',textFill=isSel?'#ffffff':'#111827';
+  var dimW=fmt(p.w),dimH=fmt(p.h),dimFont=Math.max(12,Math.min(42,Math.min(p.w,p.h)*0.16));
+  svg+='<g class="manual-hit" data-placed="'+i+'"><rect x="'+p.x+'" y="'+p.y+'" width="'+p.w+'" height="'+p.h+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+(isSel?8:3)+'"/>';
+  svg+='<text x="'+(p.x+p.w/2)+'" y="'+(p.y+p.h/2)+'" text-anchor="middle" dominant-baseline="middle" font-size="'+dimFont+'" fill="'+textFill+'" pointer-events="none"><tspan x="'+(p.x+p.w/2)+'" dy="-0.1em">'+dimW+' × '+dimH+'</tspan><tspan x="'+(p.x+p.w/2)+'" dy="1.15em" font-size="'+Math.max(10,dimFont*0.72)+'">mm</tspan></text>';
+  if(p.cutDirection==='horizontal'){
+   var kerfBand=Math.max(0,c.kerf||0);
+   if(kerfBand>0)svg+='<rect x="'+p.x+'" y="'+(p.y+p.h/2-kerfBand/2)+'" width="'+p.w+'" height="'+kerfBand+'" fill="#dc2626" fill-opacity="0.55" stroke="#991b1b" stroke-width="1" pointer-events="none"/>';
+   else svg+='<line x1="'+p.x+'" y1="'+(p.y+p.h/2)+'" x2="'+(p.x+p.w)+'" y2="'+(p.y+p.h/2)+'" stroke="#dc2626" stroke-width="2" stroke-dasharray="8 5" pointer-events="none"/>';
+  }else if(p.cutDirection==='vertical'){
+   var kerfBand=Math.max(0,c.kerf||0);
+   if(kerfBand>0)svg+='<rect x="'+(p.x+p.w/2-kerfBand/2)+'" y="'+p.y+'" width="'+kerfBand+'" height="'+p.h+'" fill="#dc2626" fill-opacity="0.55" stroke="#991b1b" stroke-width="1" pointer-events="none"/>';
+   else svg+='<line x1="'+(p.x+p.w/2)+'" y1="'+p.y+'" x2="'+(p.x+p.w/2)+'" y2="'+(p.y+p.h)+'" stroke="#dc2626" stroke-width="2" stroke-dasharray="8 5" pointer-events="none"/>';
+  }
+  svg+='</g>';
+ }
+ svg+='</g></svg>';
+ return svg;
+}
+function renderManual(){
+ var _manualListScrollTop=0,_manualListScrollLeft=0;var _oldManualList=document.getElementById('manualList');if(_oldManualList){_manualListScrollTop=_oldManualList.scrollTop;_manualListScrollLeft=_oldManualList.scrollLeft;}
+ if(!manualState)return;
+ var c=manualState.c,sh=manualCurrentSheet(),html='<h2>3. Montagem manual do plano</h2>';
+ html+='<p class="manual-help">As chapas começam vazias. Arraste uma peça da lista para a chapa ou clique na peça e depois no local desejado. O posicionamento respeita as margens, o kerf e impede sobreposições. A faixa vermelha representa a largura real do corte (kerf), na orientação escolhida.</p>';
+ html+='<div class="manual-toolbar"><label style="margin:0">Chapa <select id="manualSheetSelect" class="manual-sheet-select">';
+ for(var si=0;si<manualState.sheets.length;si++)html+='<option value="'+si+'" '+(si===manualState.sheetIndex?'selected':'')+'>'+(si+1)+' — '+fmt(manualState.sheets[si].sw)+' × '+fmt(manualState.sheets[si].sh)+' mm</option>';
+ html+='</select></label>';
+ html+='<button type="button" class="secondary" id="manualAddSheet">Adicionar chapa vazia</button>';
+ html+='<button type="button" id="manualFinish">Finalizar plano manual</button><button type="button" class="secondary" id="manualCancel">Cancelar montagem</button></div>';
+ html+='<div class="manual-workspace"><div class="manual-grid"><div class="manual-controls-column"><section class="manual-panel manual-pieces-panel"><h3>Peças disponíveis ('+manualState.available.length+')</h3><div class="manual-list" id="manualList">';
+ if(!manualState.available.length)html+='<div class="manual-empty">Todas as peças foram posicionadas.</div>';
+ // A ordem dos botões permanece fixa conforme a primeira ocorrência de cada dimensão
+ // no cadastro original. Posicionar uma peça altera apenas a contagem, nunca a ordem.
+ if(!manualState.dimensionOrder)manualState.dimensionOrder=manualBuildDimensionOrder(manualState.c.list);
+ if(!manualState.dimensionRepresentatives)manualState.dimensionRepresentatives=manualBuildDimensionRepresentatives(manualState.c.list);
+ var firstIndexByDimension={};
+ for(var ai=0;ai<manualState.available.length;ai++){
+  var availableKey=manualDimensionKey(manualState.available[ai]);
+  if(firstIndexByDimension[availableKey]===undefined)firstIndexByDimension[availableKey]=ai;
+  if(manualState.dimensionOrder.indexOf(availableKey)<0)manualState.dimensionOrder.push(availableKey);
+  if(!manualState.dimensionRepresentatives[availableKey])manualState.dimensionRepresentatives[availableKey]=Object.assign({},manualState.available[ai]);
+ }
+ for(var oi=0;oi<manualState.dimensionOrder.length;oi++){
+  var dimensionKey=manualState.dimensionOrder[oi],pi=firstIndexByDimension[dimensionKey];
+  if(pi===undefined)continue;
+  var p=manualState.dimensionRepresentatives[dimensionKey]||manualState.available[pi],sel=manualState.selected===pi;
+  var dimensionCount=manualAvailableDimensionCount(manualState.available[pi]);
+  html+='<button type="button" draggable="true" class="manual-piece '+(sel?'selected':'')+'" data-piece="'+pi+'" title="Toque duas vezes para posicionar automaticamente"><span>'+escapeHtml(p.name||'Peça')+'<br><small>'+fmt(p.w)+' × '+fmt(p.h)+' mm</small><br><small>Disponíveis nesta dimensão: <strong>'+dimensionCount+'</strong></small></span><small>'+(p.grainAxis?'Veio':'')+'</small></button>';
+ }
+ html+='</div><p class="manual-help">Cada dimensão aparece em um único botão, com a quantidade disponível. Toque uma vez para selecionar e depois toque na chapa para posicionar; toque duas vezes no botão para posicionar automaticamente em uma área livre. Arraste com o dedo para mover; ao soltar perto de outra peça, elas se encaixam lado a lado.</p><p class="manual-help">Clique nas peças posicionadas para adicioná-las à seleção; clique novamente em uma peça selecionada para removê-la. Com uma peça selecionada, o alinhamento usa a chapa como referência. Com duas ou mais, a primeira selecionada fica fixa como referência e as demais se movem juntas.</p></section>';
+
+
+ var hasPlaced=!!(manualState.selectedPlacedIds&&manualState.selectedPlacedIds.length);
+ var canCut=!(manualState.selected===null&&manualState.selectedPlaced===null);
+ function key(id,n,caption,icon,disabled,wide){
+   return '<button type="button" class="manual-key" id="'+id+'" '+(disabled?'disabled':'')+(wide?' data-wide="true"':'')+'>'+
+   '<span class="manual-key-number">'+n+'</span><svg viewBox="0 0 24 24" aria-hidden="true">'+icon+'</svg><small>'+caption+'</small></button>';
+ }
+ html+='<section class="manual-panel manual-keypad-panel"><h3>Comandos</h3><div class="manual-keypad" aria-label="Teclado numérico de controles da montagem manual">';
+ /* Distribuição igual ao teclado numérico de um PC: 7-8-9 / 4-5-6 / 1-2-3 / 0 */
+ html+=key('manualUndo','7','Desfazer','<path d="M9 14 4 9l5-5"/><path d="M4 9h9a7 7 0 0 1 0 14h-2"/>',!manualState.history.length,false);
+ html+=key('manualAlignTop','8','Mover ao topo','<path d="M12 19V5"/><path d="m5 12 7-7 7 7"/>',!hasPlaced,false);
+ html+=key('manualClearSelection','9','Limpar seleção','<path d="m6 6 12 12M18 6 6 18"/>',!hasPlaced,false);
+ html+=key('manualAlignLeft','4','Mover à esquerda','<path d="M19 12H5"/><path d="m12 5-7 7 7 7"/>',!hasPlaced,false);
+ html+=key('manualRotate','5','Girar seleção','<path d="M20 7v5h-5"/><path d="M20 12a8 8 0 1 0 2 5"/>',!canCut,false);
+ html+=key('manualAlignRight','6','Mover à direita','<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',!hasPlaced,false);
+ html+=key('manualCutHorizontal','1','Corte horizontal','<path d="M4 12h16"/><path d="m8 8-4 4 4 4M16 8l4 4-4 4"/>',!canCut,false);
+ html+=key('manualAlignBottom','2','Mover à base','<path d="M12 5v14"/><path d="m5 12 7 7 7-7"/>',!hasPlaced,false);
+ html+=key('manualCutVertical','3','Corte vertical','<path d="M12 4v16"/><path d="m8 8 4-4 4 4M8 16l4 4 4-4"/>',!canCut,false);
+ html+=key('manualRemove','0','Retirar peças selecionadas','<path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="m6 7 1 13h10l1-13M9 7V4h6v3"/>',!hasPlaced,true);
+ html+='</div></section></div>';
+ html+='<section class="manual-panel manual-drawing-panel"><div class="manual-canvas"><div class="manual-status" id="manualStatus">Chapa '+(manualState.sheetIndex+1)+': '+sh.placed.length+' peça(s) posicionada(s).</div><div class="manual-board">'+manualRenderSvg()+'</div></div></div></section></div></div>';
+ result.innerHTML=html;
+ var _newManualList=el('manualList');if(_newManualList){_newManualList.scrollTop=_manualListScrollTop;_newManualList.scrollLeft=_manualListScrollLeft;}
+ el('manualSheetSelect').onchange=function(){manualState.sheetIndex=Number(this.value);manualState.selectedPlacedIds=[];manualState.referencePlacedId=null;manualState.selectedPlaced=null;manualState.selected=null;manualState._drag=null;renderManual()};
+
+ el('manualAddSheet').onclick=function(){
+  if(!autoAddSheets&&manualState.sheets.length>=c.inventory.length){manualMessage('O estoque informado não permite adicionar mais chapas.');return}
+  manualSnapshot();
+  var stock=c.inventory[manualState.sheets.length]||c.inventory[c.inventory.length-1]||{sw:c.sw,sh:c.sh,sheetGrain:'w'};
+  manualState.sheets.push(newPackingSheet(stock,c,manualState.sheets.length));
+  manualState.sheetIndex=manualState.sheets.length-1;renderManual();
+ };
+ el('manualUndo').onclick=function(){
+  if(!manualState.history.length)return;
+  var h=manualState.history.pop();manualState.available=h.available;manualState.dimensionOrder=h.dimensionOrder||manualBuildDimensionOrder(manualState.c.list);manualState.dimensionRepresentatives=h.dimensionRepresentatives||manualBuildDimensionRepresentatives(manualState.c.list);manualState.sheets=h.sheets;manualState.sheetIndex=h.sheetIndex;manualState.selected=null;manualState.selectedPlaced=null;manualState.selectedPlacedIds=[];renderManual();
+ };
+ el('manualClearSelection').onclick=function(){
+  manualState.selectedPlacedIds=[];manualState.referencePlacedId=null;manualState.selectedPlaced=null;manualState.selected=null;manualState._drag=null;
+  renderManual();manualMessage('Seleção limpa.');
+ };
+ el('manualRotate').onclick=manualRotateSelection;
+ function setManualCutDirection(direction){
+  var selectedAvailable=manualState.selected!==null, target=null;
+  if(selectedAvailable){
+   target=manualState.available[manualState.selected];
+   if(!target)return;
+  }else if(manualState.selectedPlaced!==null){
+   var placedList=manualCurrentSheet().placed;
+   for(var ci=0;ci<placedList.length;ci++)if(placedList[ci].id===manualState.selectedPlaced)target=placedList[ci];
+   if(!target)return;
+  }else return;
+  manualSnapshot();
+  var clearing=target.cutDirection===direction;
+  target.cutDirection=clearing?'':direction;
+  manualRebuildFreeRects(manualCurrentSheet());
+  renderManual();
+  manualMessage(clearing?'Corte removido desta peça.':'Corte '+(direction==='horizontal'?'horizontal':'vertical')+' definido para esta peça.');
+ }
+ el('manualCutHorizontal').onclick=function(){setManualCutDirection('horizontal')};
+ el('manualCutVertical').onclick=function(){setManualCutDirection('vertical')};
+ el('manualAlignLeft').onclick=function(){manualAlignSelected('left')};
+ el('manualAlignRight').onclick=function(){manualAlignSelected('right')};
+ el('manualAlignTop').onclick=function(){manualAlignSelected('top')};
+ el('manualAlignBottom').onclick=function(){manualAlignSelected('bottom')};
+ el('manualRemove').onclick=manualRemovePlaced;
+ el('manualFinish').onclick=manualFinish;
+ el('manualCancel').onclick=function(){var wasEditing=manualState&&manualState.editing;manualState=null;if(wasEditing&&lastPlan){render(lastPlan.c,lastPlan.packed);el('editOptimization').disabled=false;el('quickStatus').className='note';el('quickStatus').textContent='Edição cancelada. O plano anterior foi mantido.';}else resetOptimization();};
+ var list=el('manualList');
+ list.querySelectorAll('[data-piece]').forEach(function(btn){
+  btn.onclick=function(){
+   manualState.selected=Number(this.dataset.piece);
+   manualState.selectedPlacedIds=[];manualState.referencePlacedId=null;
+   manualState.selectedPlaced=null;manualState._drag=null;
+   list.querySelectorAll('[data-piece]').forEach(function(other){other.classList.toggle('selected',other===btn);});
+   ['manualRotate','manualCutHorizontal','manualCutVertical'].forEach(function(id){
+    var control=el(id);if(control)control.disabled=false;
+   });
+  };
+  btn.ondblclick=function(ev){
+   ev.preventDefault();
+   var idx=Number(this.dataset.piece);
+   manualState.selected=idx;
+   manualPlaceAtFree(idx);
+  };
+  btn.ondragstart=function(ev){manualState.selected=Number(this.dataset.piece);ev.dataTransfer.setData('text/plain',String(manualState.selected));ev.dataTransfer.effectAllowed='move'};
+ });
+ var svg=el('manualSvg');
+ svg.addEventListener('dragover',function(ev){ev.preventDefault();ev.dataTransfer.dropEffect='move'});
+ svg.addEventListener('drop',function(ev){ev.preventDefault();var idx=Number(ev.dataTransfer.getData('text/plain'));manualPlaceAt(idx,manualSvgPoint(svg,ev))});
+ svg.addEventListener('click',function(ev){
+  if(manualState._didMove){manualState._didMove=false;return}
+  var placedNode=ev.target.closest('[data-placed]');
+  if(placedNode){
+   var pp=manualCurrentSheet().placed[Number(placedNode.getAttribute('data-placed'))];
+   var selectedIds=(manualState.selectedPlacedIds||[]).slice();
+   var selectedIndex=selectedIds.indexOf(pp.id);
+   if(selectedIndex>=0){
+    selectedIds.splice(selectedIndex,1);
+    if(manualState.referencePlacedId===pp.id){
+     manualState.referencePlacedId=selectedIds.length?selectedIds[0]:null;
+    }
+   }else{
+    if(!selectedIds.length)manualState.referencePlacedId=pp.id;
+    selectedIds.push(pp.id);
+   }
+   manualState.selectedPlacedIds=selectedIds;
+   manualState.selectedPlaced=selectedIds.length?selectedIds[selectedIds.length-1]:null;
+   manualState.selected=null;renderManual();return
+  }
+  if(manualState.selected!==null)manualPlaceAt(manualState.selected,manualSvgPoint(svg,ev));
+ });
+ // Permite mover peças que já estão na chapa com mouse ou toque.
+ svg.addEventListener('pointerdown',function(ev){
+  var node=ev.target.closest('[data-placed]');if(!node)return;
+  var idx=Number(node.getAttribute('data-placed')),piece=manualCurrentSheet().placed[idx];
+  if(!piece)return;
+  var selectedIds=manualState.selectedPlacedIds||[];
+  // Se a peça já está selecionada, arrasta toda a seleção; caso contrário,
+  // arrasta somente ela. A seleção definitiva é alterada no clique, se não houver arraste.
+  var dragIds=selectedIds.indexOf(piece.id)>=0?selectedIds.slice():[piece.id];
+  var moving=manualCurrentSheet().placed.filter(function(q){return dragIds.indexOf(q.id)>=0;});
+  manualState._drag={index:idx,pointerId:ev.pointerId,start:manualSvgPoint(svg,ev),x:piece.x,y:piece.y,moved:false,ids:dragIds.slice(),orig:moving.map(function(q){return {id:q.id,x:q.x,y:q.y}})};
+  svg.setPointerCapture(ev.pointerId);ev.preventDefault();
+ });
+ svg.addEventListener('pointermove',function(ev){
+  var d=manualState._drag;if(!d||d.pointerId!==ev.pointerId)return;
+  var now=manualSvgPoint(svg,ev),dx=now.x-d.start.x,dy=now.y-d.start.y;
+  if(Math.abs(dx)+Math.abs(dy)>2)d.moved=true;
+ });
+ svg.addEventListener('pointercancel',function(ev){
+  var d=manualState._drag;if(d&&d.pointerId===ev.pointerId)manualState._drag=null;
+ });
+ svg.addEventListener('lostpointercapture',function(ev){
+  var d=manualState._drag;if(d&&d.pointerId===ev.pointerId)manualState._drag=null;
+ });
+ svg.addEventListener('pointerup',function(ev){
+  var d=manualState._drag;if(!d||d.pointerId!==ev.pointerId)return;
+  manualState._drag=null;
+  if(!d.moved)return;
+  var sh=manualCurrentSheet(),delta=manualSvgPoint(svg,ev),dx=delta.x-d.start.x,dy=delta.y-d.start.y;
+  var moving=sh.placed.filter(function(q){return d.ids.indexOf(q.id)>=0;});
+  if(!moving.length)return;
+  var targets=moving.map(function(q){return {piece:q,x:q.x+dx,y:q.y+dy};});
+  // No movimento livre, limita o arraste ao primeiro obstáculo ou à borda da chapa.
+  targets=manualLimitGroupMovement(targets,dx,dy);
+  var snapped=null;
+  // Junção lateral opcional para uma única peça, somente se o encaixe for válido.
+  if(targets.length===1){
+   snapped=manualSnapJoin(targets[0].piece,targets[0].x,targets[0].y);
+   if(snapped){
+    var candidate=[{piece:targets[0].piece,x:snapped.x,y:snapped.y}];
+    if(!manualValidateGroup(candidate))targets=candidate;
+    else snapped=null;
+   }
+  }
+  var err=manualValidateGroup(targets);
+  if(err){manualMessage(err);manualState._didMove=true;return}
+  manualSnapshot();
+  targets.forEach(function(t){t.piece.x=t.x;t.piece.y=t.y;});manualRebuildFreeRects(sh);
+  // Arrastar não altera a seleção: ela só muda quando o usuário clica numa peça
+  // ou usa explicitamente o botão de limpar seleção.
+  manualState.selectedPlacedIds=(manualState.selectedPlacedIds||[]).filter(function(id){
+   return sh.placed.some(function(p){return p.id===id;});
+  });
+  manualState.selectedPlaced=manualState.selectedPlacedIds.length?manualState.selectedPlacedIds[manualState.selectedPlacedIds.length-1]:null;
+  manualState.selected=null;manualState._didMove=true;renderManual();
+  manualMessage(targets.length===1&&snapped?'Peça encaixada lateralmente à peça vizinha.':'Peça(s) movida(s).');
+ });
+}
+// Converte linhas de corte definidas nas peças em obstáculos virtuais para alinhamento e arraste.
+function manualMovementObstacles(sh,k){
+ var obstacles=sh.placed.slice();
+ sh.placed.forEach(function(p){
+  // A faixa de corte tem exatamente a largura configurada para o kerf.
+  var thickness=Math.max(0,k||0);
+  if(thickness<=0)return;
+  if(p.cutDirection==='vertical'){
+   obstacles.push({x:p.x+p.w/2-thickness/2,y:p.y,w:thickness,h:p.h,id:'cut-v-'+p.id,_cutOf:p});
+  }else if(p.cutDirection==='horizontal'){
+   obstacles.push({x:p.x,y:p.y+p.h/2-thickness/2,w:p.w,h:thickness,id:'cut-h-'+p.id,_cutOf:p});
+  }
+ });
+ return obstacles;
+}
+// Limita o arraste livre: o conjunto desliza até a borda útil ou até tocar outra peça/corte.
+function manualLimitGroupMovement(targets,dx,dy){
+ var sh=manualCurrentSheet(),c=manualState.c,k=c.kerf,eps=0.001,t=1;
+ // Limite da área útil da chapa.
+ targets.forEach(function(a){
+  var p=a.piece;
+  if(dx>0)t=Math.min(t,(sh.sw-c.margin-p.x-p.w)/dx);
+  else if(dx<0)t=Math.min(t,(c.margin-p.x)/dx);
+  if(dy>0)t=Math.min(t,(sh.sh-c.margin-p.y-p.h)/dy);
+  else if(dy<0)t=Math.min(t,(c.margin-p.y)/dy);
+ });
+ // Primeiro contato com qualquer peça que não faça parte do conjunto arrastado.
+ var moving=targets.map(function(a){return a.piece;});
+ var obstacles=manualMovementObstacles(sh,k);
+ targets.forEach(function(a){
+  var p=a.piece;
+  obstacles.forEach(function(q){
+   if(moving.indexOf(q)>=0||q._cutOf&&moving.indexOf(q._cutOf)>=0)return;
+   var xmin=q.x-p.w-k, xmax=q.x+q.w+k;
+   var ymin=q.y-p.h-k, ymax=q.y+q.h+k;
+   var enterX=-Infinity,exitX=Infinity,enterY=-Infinity,exitY=Infinity;
+   if(Math.abs(dx)<1e-9){
+    if(p.x<=xmin+eps||p.x>=xmax-eps)return;
+   }else{
+    var tx1=(xmin-p.x)/dx,tx2=(xmax-p.x)/dx;
+    enterX=Math.min(tx1,tx2);exitX=Math.max(tx1,tx2);
+   }
+   if(Math.abs(dy)<1e-9){
+    if(p.y<=ymin+eps||p.y>=ymax-eps)return;
+   }else{
+    var ty1=(ymin-p.y)/dy,ty2=(ymax-p.y)/dy;
+    enterY=Math.min(ty1,ty2);exitY=Math.max(ty1,ty2);
+   }
+   var entry=Math.max(enterX,enterY),leave=Math.min(exitX,exitY);
+   if(entry<=leave+eps&&leave>=0&&entry>=-eps){
+    // Pequena folga numérica para não atravessar a peça.
+    t=Math.min(t,Math.max(0,entry-0.0005));
+   }
+  });
+ });
+ t=Math.max(0,Math.min(1,t));
+ return targets.map(function(a){return {piece:a.piece,x:a.piece.x+dx*t,y:a.piece.y+dy*t};});
+}
+function manualSvgPoint(svg,ev){
+ var pt=svg.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;
+ var local=pt.matrixTransform(svg.getScreenCTM().inverse());
+ return {x:local.x-180,y:local.y-180};
+}
+function manualCanPlace(piece,x,y,w,h,ignore){
+ var sh=manualCurrentSheet(),c=manualState.c,eps=0.001;
+ if(x<c.margin-eps||y<c.margin-eps||x+w>sh.sw-c.margin+eps||y+h>sh.sh-c.margin+eps)return 'A peça ultrapassa a área útil da chapa.';
+ for(var i=0;i<sh.placed.length;i++){
+  var p=sh.placed[i];if(p===ignore)continue;
+  if(x<p.x+p.w+c.kerf-eps&&x+w+c.kerf>p.x+eps&&y<p.y+p.h+c.kerf-eps&&y+h+c.kerf>p.y+eps)return 'Não há espaço suficiente: a peça colide com outra ou não respeita a espessura do corte.';
+ }
+ return '';
+}
+// Encaixe lateral em quatro direções, sem movimento de queda.
+function manualSnapJoin(piece,x,y){
+ var sh=manualCurrentSheet(),c=manualState.c,m=c.margin,k=c.kerf,tol=28,best=null,bestDist=Infinity;
+ var candidates=[];
+ for(var i=0;i<sh.placed.length;i++){
+  var q=sh.placed[i];if(q===piece)continue;
+  var ys=[y,q.y,q.y+q.h-piece.h,q.y+q.h/2-piece.h/2];
+  var xs=[x,q.x,q.x+q.w-piece.w,q.x+q.w/2-piece.w/2];
+  ys.forEach(function(yy){candidates.push({x:q.x+q.w+k,y:yy});candidates.push({x:q.x-piece.w-k,y:yy});});
+  xs.forEach(function(xx){candidates.push({x:xx,y:q.y+q.h+k});candidates.push({x:xx,y:q.y-piece.h-k});});
+ }
+ for(var j=0;j<candidates.length;j++){
+  var p=candidates[j],dist=Math.sqrt((p.x-x)*(p.x-x)+(p.y-y)*(p.y-y));
+  if(dist>tol||manualCanPlace(piece,p.x,p.y,piece.w,piece.h,piece))continue;
+  if(dist<bestDist){bestDist=dist;best=p;}
+ }
+ return best;
+}
+function manualValidateGroup(targets){
+ var sh=manualCurrentSheet(),moving=targets.map(function(t){return t.piece;});
+ for(var i=0;i<targets.length;i++){
+  var t=targets[i],err=manualCanPlace(t.piece,t.x,t.y,t.piece.w,t.piece.h,t.piece);
+  if(t.x<manualState.c.margin-0.001||t.y<manualState.c.margin-0.001||t.x+t.piece.w>sh.sw-manualState.c.margin+0.001||t.y+t.piece.h>sh.sh-manualState.c.margin+0.001)return 'O conjunto ultrapassa a área útil da chapa.';
+  if(err){
+   for(var q=0;q<sh.placed.length;q++)if(moving.indexOf(sh.placed[q])>=0)continue;
+   else if(t.x<sh.placed[q].x+sh.placed[q].w+manualState.c.kerf-0.001&&t.x+t.piece.w+manualState.c.kerf>sh.placed[q].x+0.001&&t.y<sh.placed[q].y+sh.placed[q].h+manualState.c.kerf-0.001&&t.y+t.piece.h+manualState.c.kerf>sh.placed[q].y+0.001)return 'O movimento causaria colisão com outra peça.';
+  }
+ }
+ // Linhas de corte de peças fixas também são barreiras para o conjunto movido.
+ var cutObstacles=manualMovementObstacles(sh,manualState.c.kerf).filter(function(q){
+  return !!q._cutOf&&moving.indexOf(q._cutOf)<0;
+ });
+ for(var ti=0;ti<targets.length;ti++){
+  var t=targets[ti];
+  for(var ci=0;ci<cutObstacles.length;ci++){
+   var q=cutObstacles[ci],k=manualState.c.kerf;
+   if(t.x<q.x+q.w+k-0.001&&t.x+t.piece.w+k>q.x+0.001&&
+      t.y<q.y+q.h+k-0.001&&t.y+t.piece.h+k>q.y+0.001)
+    return 'O movimento ultrapassaria a linha de corte de outra peça.';
+  }
+ }
+ for(var a=0;a<targets.length;a++)for(var b=a+1;b<targets.length;b++){
+  var x=targets[a],y=targets[b],k=manualState.c.kerf;
+  if(x.x<y.x+y.piece.w+k-0.001&&x.x+x.piece.w+k>y.x+0.001&&x.y<y.y+y.piece.h+k-0.001&&x.y+x.piece.h+k>y.y+0.001)return 'As peças selecionadas ficariam sobrepostas.';
+ }
+ return '';
+}
+function manualSelectedPieces(){
+ var ids=(manualState.selectedPlacedIds||[]).slice();
+ if(!ids.length&&manualState.selectedPlaced!==null)ids=[manualState.selectedPlaced];
+ var placed=manualCurrentSheet().placed;
+ // A referência é armazenada explicitamente no primeiro clique da seleção.
+ var refId=manualState.referencePlacedId;
+ if(refId!==null&&refId!==undefined&&ids.indexOf(refId)>=0){
+  ids=[refId].concat(ids.filter(function(id){return id!==refId;}));
+ }
+ return ids.map(function(id){return placed.find(function(p){return p.id===id;});}).filter(Boolean);
+}
+function manualApplySelectedPositions(targets,msg){
+ var err=manualValidateGroup(targets);if(err){manualMessage(err);return}
+ manualSnapshot();targets.forEach(function(t){t.piece.x=t.x;t.piece.y=t.y;});manualRebuildFreeRects(manualCurrentSheet());renderManual();manualMessage(msg);
+}
+// Desloca a peça ou o conjunto como no Tetris: mantém as posições relativas
+// e avança na direção escolhida até encostar em outra peça ou na borda útil.
+function manualAlignSelected(direction){
+ var selected=manualSelectedPieces();if(!selected.length)return;
+ var sh=manualCurrentSheet(),m=manualState.c.margin,k=manualState.c.kerf;
+ // Em seleção múltipla, a primeira peça fica fixa.
+ // Combina encaixe e alinhamento:
+ // 1) se houver obstáculo no caminho e alinhamento perpendicular, encaixa antes dele;
+ // 2) se não houver obstáculo, alinha a borda correspondente à borda da referência.
+ if(selected.length>1){
+  var anchorId=manualState.referencePlacedId;
+  var anchor=sh.placed.find(function(p){return p.id===anchorId;})||selected[0];
+  var moving=selected.filter(function(p){return p.id!==anchor.id;});
+  if(!moving.length)return;
+
+  var horizontal=(direction==='left'||direction==='right');
+  var sign=(direction==='left'||direction==='top')?-1:1;
+  var eps=0.001,targets=[],processed=[];
+  var movingIds=moving.map(function(p){return p.id;});
+  var ordered=moving.slice().sort(function(a,b){
+   if(horizontal)return sign<0?(a.x-b.x):(b.x+b.w)-(a.x+a.w);
+   return sign<0?(a.y-b.y):(b.y+b.h)-(a.y+a.h);
+  });
+  var obstacles=manualMovementObstacles(sh,k);
+
+  ordered.forEach(function(piece){
+   var x=piece.x,y=piece.y;
+   // Destino padrão: alinhar a mesma borda da peça com a referência.
+   var alignTarget=horizontal
+    ?(sign<0?anchor.x:anchor.x+anchor.w-piece.w)
+    :(sign<0?anchor.y:anchor.y+anchor.h-piece.h);
+   var current=horizontal?x:y;
+   var delta=alignTarget-current;
+   var movesToward=sign<0?delta< -eps:delta>eps;
+   var travel=movesToward?Math.abs(delta):0;
+   var foundObstacle=false;
+
+   obstacles.forEach(function(original){
+    var q=original;
+    if(q._cutOf&&movingIds.indexOf(q._cutOf.id)>=0)return;
+    if(q.id===piece.id)return;
+
+    // Usa a posição atualizada de uma peça selecionada já processada.
+    if(!q._cutOf&&processed.indexOf(q.id)>=0){
+     var updated=targets.find(function(t){return t.piece.id===q.id;});
+     if(updated)q={x:updated.x,y:updated.y,w:q.w,h:q.h,id:q.id};
+    }
+
+    if(horizontal){
+     var cross=y<q.y+q.h+k-eps&&y+piece.h+k>q.y+eps;
+     if(!cross)return;
+     if(sign<0){
+      var gap=x-(q.x+q.w+k);
+      if(gap>=-eps&&gap<=travel+eps){travel=Math.max(0,gap);foundObstacle=true;}
+     }else{
+      var gap=(q.x-k)-(x+piece.w);
+      if(gap>=-eps&&gap<=travel+eps){travel=Math.max(0,gap);foundObstacle=true;}
+     }
+    }else{
+     var cross=x<q.x+q.w+k-eps&&x+piece.w+k>q.x+eps;
+     if(!cross)return;
+     if(sign<0){
+      var gap=y-(q.y+q.h+k);
+      if(gap>=-eps&&gap<=travel+eps){travel=Math.max(0,gap);foundObstacle=true;}
+     }else{
+      var gap=(q.y-k)-(y+piece.h);
+      if(gap>=-eps&&gap<=travel+eps){travel=Math.max(0,gap);foundObstacle=true;}
+     }
+    }
+   });
+
+   if(horizontal)x+=sign*travel;
+   else y+=sign*travel;
+
+   // Sem obstáculo no trajeto: aplica o alinhamento exato com a referência.
+   // Com obstáculo: mantém a posição de encaixe, sem atravessar a peça.
+   if(!foundObstacle){
+    if(horizontal)x=alignTarget;
+    else y=alignTarget;
+   }
+
+   targets.push({piece:piece,x:x,y:y});
+   processed.push(piece.id);
+  });
+
+  manualApplySelectedPositions(
+   targets,
+   'Movimento concluído: encaixe quando há obstáculo no caminho; caso contrário, alinhamento com a peça de referência.'
+  );
+  return;
+ }
+ var movingIds=selected.map(function(p){return p.id;});
+ var minX=Math.min.apply(null,selected.map(function(p){return p.x;}));
+ var minY=Math.min.apply(null,selected.map(function(p){return p.y;}));
+ var maxX=Math.max.apply(null,selected.map(function(p){return p.x+p.w;}));
+ var maxY=Math.max.apply(null,selected.map(function(p){return p.y+p.h;}));
+ var sign=(direction==='left'||direction==='top')?-1:1;
+ var horizontal=(direction==='left'||direction==='right');
+ var edgeLimit=horizontal
+   ? (sign<0 ? minX-m : sh.sw-m-maxX)
+   : (sign<0 ? minY-m : sh.sh-m-maxY);
+ var travel=Math.max(0,edgeLimit);
+ // Encontra o primeiro obstáculo no caminho do conjunto inteiro.
+ manualMovementObstacles(sh,k).forEach(function(q){
+  if(movingIds.indexOf(q.id)>=0||q._cutOf&&movingIds.indexOf(q._cutOf.id)>=0)return;
+  selected.forEach(function(p){
+   if(horizontal){
+    var overlap=p.y<q.y+q.h+k-0.001&&p.y+p.h+k>q.y+0.001;
+    if(!overlap)return;
+    if(sign<0 && q.x+q.w+k<=p.x+0.001){
+     travel=Math.min(travel,Math.max(0,p.x-(q.x+q.w+k)));
+    }else if(sign>0 && q.x>=p.x+p.w+k-0.001){
+     travel=Math.min(travel,Math.max(0,q.x-(p.x+p.w+k)));
+    }
+   }else{
+    var overlap=p.x<q.x+q.w+k-0.001&&p.x+p.w+k>q.x+0.001;
+    if(!overlap)return;
+    if(sign<0 && q.y+q.h+k<=p.y+0.001){
+     travel=Math.min(travel,Math.max(0,p.y-(q.y+q.h+k)));
+    }else if(sign>0 && q.y>=p.y+p.h+k-0.001){
+     travel=Math.min(travel,Math.max(0,q.y-(p.y+p.h+k)));
+    }
+   }
+  });
+ });
+ if(!isFinite(travel)||travel<0.001){
+  manualMessage('As peças já estão no limite da chapa ou encostadas em outra peça nessa direção.');
+  return;
+ }
+ var dx=horizontal?sign*travel:0,dy=horizontal?0:sign*travel;
+ var targets=selected.map(function(p){return {piece:p,x:p.x+dx,y:p.y+dy};});
+ // A posição final é limitada pela borda útil; não permite que o conjunto saia da chapa.
+ manualApplySelectedPositions(targets,'Encaixe concluído: conjunto deslocado até o limite da chapa ou até a peça mais próxima.');
+}
+// Recalcula as sobras reais do modo manual a partir dos cortes virtuais.
+// Horizontal: primeiro separa as faixas superior/inferior; depois as laterais.
+// Vertical: primeiro separa as faixas esquerda/direita; depois as superior/inferior.
+function manualRebuildFreeRects(sh){
+ var c=manualState.c,eps=0.01;
+ var free=[{x:c.margin,y:c.margin,w:sh.sw-2*c.margin,h:sh.sh-2*c.margin}];
+ function addRect(out,x,y,w,h){if(w>eps&&h>eps)out.push({x:x,y:y,w:w,h:h});}
+ sh.placed.forEach(function(piece){
+  var k=c.kerf||0;
+  // A faixa de serra é reservada após a peça, na direção positiva dos eixos.
+  var cut={x:piece.x,y:piece.y,w:piece.w+k,h:piece.h+k};
+  var next=[];
+  free.forEach(function(fr){
+   var ix1=Math.max(fr.x,cut.x),iy1=Math.max(fr.y,cut.y);
+   var ix2=Math.min(fr.x+fr.w,cut.x+cut.w),iy2=Math.min(fr.y+fr.h,cut.y+cut.h);
+   if(ix2<=ix1+eps||iy2<=iy1+eps){next.push(fr);return;}
+   if(piece.cutDirection==='vertical'){
+    // Primeiro os cortes verticais: esquerda/direita em toda a altura.
+    addRect(next,fr.x,fr.y,ix1-fr.x,fr.h);
+    addRect(next,ix2,fr.y,fr.x+fr.w-ix2,fr.h);
+    // Depois os cortes horizontais nos intervalos acima/abaixo da peça.
+    addRect(next,ix1,fr.y,ix2-ix1,iy1-fr.y);
+    addRect(next,ix1,iy2,ix2-ix1,fr.y+fr.h-iy2);
+   }else{
+    // Primeiro os cortes horizontais: superior/inferior em toda a largura.
+    addRect(next,fr.x,fr.y,fr.w,iy1-fr.y);
+    addRect(next,fr.x,iy2,fr.w,fr.y+fr.h-iy2);
+    // Depois os cortes verticais nos intervalos laterais da peça.
+    addRect(next,fr.x,iy1,ix1-fr.x,iy2-iy1);
+    addRect(next,ix2,iy1,fr.x+fr.w-ix2,iy2-iy1);
+   }
+  });
+  free=next;
+ });
+ // Une sobras contíguas e alinhadas: mesma altura para união horizontal
+ // ou mesma largura para união vertical. Repete até não haver novas uniões.
+ var changed=true;
+ while(changed){
+  changed=false;
+  outer: for(var a=0;a<free.length;a++){
+   for(var b=a+1;b<free.length;b++){
+    var A=free[a],B=free[b],merged=null;
+    if(Math.abs(A.y-B.y)<eps&&Math.abs(A.h-B.h)<eps){
+     if(Math.abs(A.x+A.w-B.x)<eps)merged={x:A.x,y:A.y,w:A.w+B.w,h:A.h};
+     else if(Math.abs(B.x+B.w-A.x)<eps)merged={x:B.x,y:A.y,w:A.w+B.w,h:A.h};
+    }
+    if(!merged&&Math.abs(A.x-B.x)<eps&&Math.abs(A.w-B.w)<eps){
+     if(Math.abs(A.y+A.h-B.y)<eps)merged={x:A.x,y:A.y,w:A.w,h:A.h+B.h};
+     else if(Math.abs(B.y+B.h-A.y)<eps)merged={x:A.x,y:B.y,w:A.w,h:A.h+B.h};
+    }
+    if(merged){
+     free.splice(b,1);free.splice(a,1,merged);
+     changed=true;break outer;
+    }
+   }
+  }
+ }
+ sh.free=free;
+}
+function manualPlaceAtFree(index){
+ if(index<0||index>=manualState.available.length)return;
+ var piece=manualState.available[index],sh=manualCurrentSheet();
+ var orientations=getPieceOrientations(piece,manualState.c),best=null,bestWaste=Infinity;
+ for(var oi=0;oi<orientations.length;oi++){
+  var o=orientations[oi];
+  for(var fi=0;fi<sh.free.length;fi++){
+   var f=sh.free[fi];
+   if(o.w>f.w+0.001||o.h>f.h+0.001)continue;
+   var x=f.x,y=f.y;
+   if(manualCanPlace(piece,x,y,o.w,o.h,null))continue;
+   var waste=f.w*f.h-o.w*o.h;
+   if(waste<bestWaste){
+    bestWaste=waste;
+    best={x:x,y:y,orientation:o};
+   }
+  }
+ }
+ if(!best){
+  manualMessage('Não foi encontrada uma área livre que comporte esta peça na chapa atual.');
+  return;
+ }
+ manualPlaceAt(index,best,best.orientation);
+}
+function manualPlaceAt(index,pt,preferredOrientation){
+ if(index<0||index>=manualState.available.length)return;
+ var p=manualState.available[index],opts=getPieceOrientations(p,manualState.c),o=preferredOrientation||opts[0];
+ var x=Math.max(manualState.c.margin,Math.min(pt.x,manualCurrentSheet().sw-manualState.c.margin-o.w)),y=Math.max(manualState.c.margin,Math.min(pt.y,manualCurrentSheet().sh-manualState.c.margin-o.h));
+ var temp={x:x,y:y,w:o.w,h:o.h},snap=manualSnapJoin(temp,x,y);if(snap){x=snap.x;y=snap.y;}
+ var err=manualCanPlace(p,x,y,o.w,o.h,null);if(err){manualMessage(err);return}
+ manualSnapshot();
+ var placed={x:x,y:y,w:o.w,h:o.h,sourceW:p.sourceW,sourceH:p.sourceH,sourceGrainAxis:p.sourceGrainAxis,
+  sourceTapeW:p.sourceTapeW,sourceTapeH:p.sourceTapeH,tapeW:o.tapeW,tapeH:o.tapeH,grainAxis:o.grainAxis,
+  cutDirection:p.cutDirection||'',rotated:o.rotated,groupId:p.groupId,index:p.index,id:p.id,name:p.name};
+ manualCurrentSheet().placed.push(placed);manualState.available.splice(index,1);manualRebuildFreeRects(manualCurrentSheet());manualState.selected=null;manualState.selectedPlaced=null;renderManual();
+ if(snap)manualMessage('Peça encaixada lateralmente à peça vizinha.');
+
+}
+function manualRotateSelection(){
+ if(manualState.selected!==null){
+  var p=manualState.available[manualState.selected],opts=getPieceOrientations(p,manualState.c);
+  if(opts.length<2){manualMessage('A estratégia atual não permite girar esta peça. Selecione Otimizada para liberar a rotação.');return}
+  manualSnapshot();var old=p.w;p.w=p.h;p.h=old;var t=p.tapeW;p.tapeW=p.tapeH;p.tapeH=t;p.grainAxis='';renderManual();return;
+ }
+ if(manualState.selectedPlaced!==null){
+  if(manualState.c.strategy!=='optimized'){manualMessage('A rotação manual está disponível na estratégia Otimizada.');return}
+  var sh=manualCurrentSheet(),p2=null;for(var i=0;i<sh.placed.length;i++)if(sh.placed[i].id===manualState.selectedPlaced)p2=sh.placed[i];
+  if(!p2)return;
+  var nw=p2.h,nh=p2.w,err=manualCanPlace(p2,p2.x,p2.y,nw,nh,p2);if(err){manualMessage(err);return}
+  manualSnapshot();p2.w=nw;p2.h=nh;var tw=p2.tapeW;p2.tapeW=p2.tapeH;p2.tapeH=tw;p2.rotated=!p2.rotated;manualRebuildFreeRects(sh);renderManual();
+ }
+}
+function manualRemovePlaced(){
+ var sh=manualCurrentSheet(),ids=(manualState.selectedPlacedIds||[]).slice();
+ if(!ids.length&&manualState.selectedPlaced!==null)ids=[manualState.selectedPlaced];
+ if(!ids.length)return;
+ var removed=sh.placed.filter(function(p){return ids.indexOf(p.id)>=0;});
+ if(!removed.length)return;
+ manualSnapshot();
+ sh.placed=sh.placed.filter(function(p){return ids.indexOf(p.id)<0;});
+ removed.forEach(function(p){
+  manualState.available.push({name:p.name,w:p.sourceW,h:p.sourceH,sourceW:p.sourceW,sourceH:p.sourceH,
+   sourceGrainAxis:p.sourceGrainAxis,sourceTapeW:p.sourceTapeW,sourceTapeH:p.sourceTapeH,
+   tapeW:p.sourceTapeW,tapeH:p.sourceTapeH,grainAxis:p.sourceGrainAxis,groupId:p.groupId,index:p.index,id:p.id});
+ });
+ manualState.selectedPlacedIds=[];manualState.referencePlacedId=null;manualState.selectedPlaced=null;manualState.selected=null;
+ manualRebuildFreeRects(sh);renderManual();
+ manualMessage(removed.length===1?'Peça retirada do desenho e devolvida à lista.':removed.length+' peças retiradas do desenho e devolvidas à lista.');
+}
+function manualFinish(){
+ var c=manualState.c;manualState.sheets.forEach(manualRebuildFreeRects);var packed={sheets:manualState.sheets.filter(function(s){return s.placed.length>0}).map(function(sh){
+  return Object.assign({},sh,{placed:sh.placed.map(function(p){
+   // No resultado final manual, cada peça recebe sua cor pela posição no cadastro,
+   // evitando que um groupId compartilhado pinte todas com a mesma cor.
+   return Object.assign({},p,{groupId:(Number(p.index)||0)+1});
+  })});
+ }),unplaced:manualState.available.map(function(p){return Object.assign({},p)})};
+ if(!packed.sheets.length){manualMessage('Posicione pelo menos uma peça antes de finalizar.');return}
+ lastPlan={c:c,packed:packed};el('editOptimization').disabled=false;
+ render(c,packed);
+ var placed=0;for(var i=0;i<packed.sheets.length;i++)placed+=packed.sheets[i].placed.length;
+ el('quickStatus').className=packed.unplaced.length?'note error':'note ok';
+ el('quickStatus').textContent='Plano manual finalizado: '+packed.sheets.length+' chapa(s), '+placed+' peça(s) posicionada(s) e '+packed.unplaced.length+' não posicionada(s).';
+ manualState=null;
+}
+el('manualStart').onclick=manualStart;
+el('editOptimization').onclick=manualEditOptimization;
+
+el('print').onclick=function(){
+ if(window.AndroidBridge&&typeof window.AndroidBridge.printPage==='function')window.AndroidBridge.printPage(el('projectName').value.trim());
+ else window.print();
+};
+function projectData(){
+ var rows=body.querySelectorAll('tr'),pieces=[];
+ for(var i=0;i<rows.length;i++){
+  var r=rows[i];
+  pieces.push({
+   name:r.querySelector('.name').value,
+   w:r.querySelector('.w').value,
+   h:r.querySelector('.h').value,
+   q:r.querySelector('.q').value,
+   grainAxis:r.querySelector('.grainAxis').value
+  });
+ }
+ return {
+  format:'otimizador-corte-2d',
+  version:1,
+  projectName:el('projectName').value,
+  settings:{
+   sw:el('sw').value,sh:el('sh').value,optimizationStrategy:el('optimizationStrategy').value,
+   kerf:el('kerf').value,margin:el('margin').value,
+   colorPieces:el('colorPieces').checked,fontMin:el('fontMin').value,partsFont:el('partsFont').value
+  },
+  pieces:pieces,
+  quickList:el('sheetStock').value+'\n'+el('quickPieces').value
+ };
+}
+el('saveProject').onclick=function(){
+ try{
+  var data=projectData(),json=JSON.stringify(data,null,2);
+  var filename=(data.projectName||'projeto_corte').replace(/[\\/:*?"<>|]+/g,'_').replace(/\\s+/g,'_')+'.json';
+  if(window.AndroidBridge&&typeof window.AndroidBridge.saveProject==='function'){
+   window.AndroidBridge.saveProject(filename,json);
+   el('projectStatus').className='note ok';
+   el('projectStatus').textContent='Escolha onde salvar o arquivo do projeto.';
+   return;
+  }
+  var blob=new Blob([json],{type:'application/json;charset=utf-8'});
+  var url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=filename;
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(url)},1000);
+  el('projectStatus').className='note ok';
+  el('projectStatus').textContent='Projeto salvo em arquivo JSON.';
+ }catch(e){
+  el('projectStatus').className='note error';
+  el('projectStatus').textContent='Não foi possível salvar o projeto: '+e.message;
+ }
+};
+el('openProject').onclick=function(){el('projectFile').click()};
+el('projectFile').onchange=function(){
+ var file=this.files&&this.files[0];if(!file)return;
+ var reader=new FileReader();
+ reader.onload=function(){
+  try{
+   var data=JSON.parse(reader.result);
+   if(!data||data.format!=='otimizador-corte-2d'||!data.settings||!Array.isArray(data.pieces))throw Error('Arquivo de projeto inválido.');
+   var st=data.settings;
+   el('projectName').value=data.projectName||'';
+   el('sw').value=st.sw||'';el('sh').value=st.sh||'';
+   el('optimizationStrategy').value=(st.optimizationStrategy==='width'||st.optimizationStrategy==='height'||st.optimizationStrategy==='optimized')?st.optimizationStrategy:'width';
+   el('kerf').value=st.kerf==null?'':st.kerf;
+   el('margin').value=st.margin==null?'':st.margin;
+   
+   el('colorPieces').checked=st.colorPieces!==false;
+   el('fontMin').value=st.fontMin||'40';
+   el('partsFont').value=st.partsFont||'8';
+   body.innerHTML='';
+   for(var i=0;i<data.pieces.length;i++){
+    var p=data.pieces[i]||{};
+    addRow(p.name||'',p.w||'',p.h||'',p.q||1,p.grainAxis||'',p.tapeW||0,p.tapeH||0);
+   }
+   var ql=(data.quickList||'').split(/\r?\n/);el('sheetStock').value=ql.shift()||'';el('quickPieces').value=ql.join('\n');
+   result.innerHTML='<h2>3. Resultado da otimização</h2><p class="muted">Projeto aberto. A otimização será reconstruída em uma próxima etapa.</p>';
+   el('projectStatus').className='note ok';
+   el('projectStatus').textContent='Projeto "'+(data.projectName||file.name)+'" aberto com sucesso.';
+  }catch(e){
+   el('projectStatus').className='note error';
+   el('projectStatus').textContent='Erro ao abrir projeto: '+e.message;
+  }
+  el('projectFile').value='';
+ };
+ reader.onerror=function(){
+  el('projectStatus').className='note error';
+  el('projectStatus').textContent='Não foi possível ler o arquivo selecionado.';
+  el('projectFile').value='';
+ };
+ reader.readAsText(file);
+};
+function read(){var sw=num(el('sw').value),sh=num(el('sh').value),kerf=num(el('kerf').value),margin=num(el('margin').value),sheetGrain='w';if(!valid(sw)||!valid(sh)||sw<=0||sh<=0||!valid(kerf)||kerf<0||!valid(margin)||margin<0||sw<=2*margin||sh<=2*margin)throw Error('Verifique as dimensões da chapa, a margem e a espessura da serra.');var list=[],rows=body.querySelectorAll('tr');if(!rows.length)throw Error('Adicione pelo menos uma peça.');for(var i=0;i<rows.length;i++){var row=rows[i],name=row.querySelector('.name').value.trim()||('Peça '+(i+1)),w=num(row.querySelector('.w').value),h=num(row.querySelector('.h').value),q=num(row.querySelector('.q').value),grainAxis=row.querySelector('.grainAxis').value;if(!valid(w)||!valid(h)||w<=0||h<=0||!Number.isSafeInteger(q)||q<1)throw Error('Verifique largura, altura e quantidade da linha '+(i+1)+'.');if(q>10000||list.length+q>10000)throw Error('Limite de 10.000 peças nesta versão.');for(var j=0;j<q;j++)list.push({name:name,w:w,h:h,grainAxis:grainAxis,tapeW:Number(row.querySelector('.tapeW').value)||0,tapeH:Number(row.querySelector('.tapeH').value)||0,groupId:row.dataset.groupId||'',id:i+'-'+j,index:i})}if(!sheetInventory.length)throw Error('Cadastre primeiro as chapas na primeira linha e clique em Substituir lista.');return {sw:sw,sh:sh,kerf:kerf,margin:margin,strategy:el('optimizationStrategy').value,rotate:el('optimizationStrategy').value==='optimized',sheetGrain:'w',list:list,inventory:sheetInventory.slice()}}
+function getPieceOrientations(p,c){
+ var out=[],baseW=p.w,baseH=p.h;
+ if(c.strategy==='optimized'){
+  out.push({w:baseW,h:baseH,rotated:false,tapeW:p.tapeW||0,tapeH:p.tapeH||0,grainAxis:''});
+  if(baseW!==baseH)out.push({w:baseH,h:baseW,rotated:true,tapeW:p.tapeH||0,tapeH:p.tapeW||0,grainAxis:''});
+ }else{
+  /* Nas estratégias Largura/Altura, somente normalizamos peças cujo veio foi cadastrado na segunda dimensão.
+     Peças sem veio não giram. O veio final fica sempre paralelo à largura da chapa. */
+  var mustSwap=p.grainAxis==='h';
+  out.push({
+   w:mustSwap?baseH:baseW,h:mustSwap?baseW:baseH,rotated:mustSwap,
+   tapeW:mustSwap?(p.tapeH||0):(p.tapeW||0),
+   tapeH:mustSwap?(p.tapeW||0):(p.tapeH||0),
+   grainAxis:p.grainAxis?'w':''
+  });
+ }
+ return out;
+}
+function pieceFitsSomeOrientation(p,c,usableW,usableH){
+ var opts=getPieceOrientations(p,c);
+ for(var i=0;i<opts.length;i++)if(opts[i].w+c.kerf<=usableW+1e-7&&opts[i].h+c.kerf<=usableH+1e-7)return true;
+ return false;
+}
+function clonePieceForPacking(p){
+ return {name:p.name,w:p.w,h:p.h,sourceW:p.w,sourceH:p.h,grainAxis:p.grainAxis||'',
+  sourceGrainAxis:p.grainAxis||'',tapeW:p.tapeW||0,tapeH:p.tapeH||0,
+  sourceTapeW:p.tapeW||0,sourceTapeH:p.tapeH||0,groupId:p.groupId||'',
+  index:p.index,id:p.id};
+}
+function makePieceOrders(c){
+ var base=c.list.map(clonePieceForPacking),orders=[];
+ function sorted(metric,desc,secondary){
+  var a=base.slice();
+  a.sort(function(p,q){
+   var d=(p[metric]-q[metric])*(desc?-1:1);
+   if(Math.abs(d)>1e-7)return d;
+   if(secondary){var e=q[secondary]-p[secondary];if(Math.abs(e)>1e-7)return e;}
+   return String(p.id).localeCompare(String(q.id));
+  });
+  return a;
+ }
+ if(c.strategy==='width'){
+  orders.push(sorted('w',true,'h'));
+  orders.push(sorted('w',false,'h'));
+ }else if(c.strategy==='height'){
+  orders.push(sorted('h',true,'w'));
+  orders.push(sorted('h',false,'w'));
+ }else{
+  orders.push(sorted('w',true,'h'));
+  orders.push(sorted('h',true,'w'));
+  var area=base.slice();area.sort(function(a,b){return b.w*b.h-a.w*a.h||Math.max(b.w,b.h)-Math.max(a.w,a.h)});
+  orders.push(area);
+  var longest=base.slice();longest.sort(function(a,b){return Math.max(b.w,b.h)-Math.max(a.w,a.h)||b.w*b.h-a.w*a.h});
+  orders.push(longest);
+
+  /* Nova tentativa: formar grupos de alturas próximas e, dentro de cada grupo,
+     ordenar pelas larguras. A tolerância é de 8% da altura de referência,
+     com mínimo de 30 mm. Os grupos continuam livres para se misturar no encaixe. */
+  var byHeight=base.slice();
+  byHeight.sort(function(a,b){return b.h-a.h||b.w-a.w});
+  var heightClusters=[],cluster=[],anchorHeight=0;
+  for(var hi=0;hi<byHeight.length;hi++){
+   var item=byHeight[hi];
+   if(!cluster.length){
+    cluster=[item];anchorHeight=item.h;
+   }else if(Math.abs(anchorHeight-item.h)<=Math.max(30,anchorHeight*0.08)){
+    cluster.push(item);
+   }else{
+    cluster.sort(function(a,b){return b.w-a.w||b.h-a.h});
+    heightClusters=heightClusters.concat(cluster);
+    cluster=[item];anchorHeight=item.h;
+   }
+  }
+  if(cluster.length){
+   cluster.sort(function(a,b){return b.w-a.w||b.h-a.h});
+   heightClusters=heightClusters.concat(cluster);
+  }
+  orders.push(heightClusters);
+
+  /* Variação complementar: mesma formação por alturas próximas,
+     mas com larguras crescentes dentro de cada grupo. */
+  var heightClustersNarrow=[],clusterNarrow=[],anchorNarrow=0;
+  for(var hj=0;hj<byHeight.length;hj++){
+   var itemN=byHeight[hj];
+   if(!clusterNarrow.length){
+    clusterNarrow=[itemN];anchorNarrow=itemN.h;
+   }else if(Math.abs(anchorNarrow-itemN.h)<=Math.max(30,anchorNarrow*0.08)){
+    clusterNarrow.push(itemN);
+   }else{
+    clusterNarrow.sort(function(a,b){return a.w-b.w||b.h-a.h});
+    heightClustersNarrow=heightClustersNarrow.concat(clusterNarrow);
+    clusterNarrow=[itemN];anchorNarrow=itemN.h;
+   }
+  }
+  if(clusterNarrow.length){
+   clusterNarrow.sort(function(a,b){return a.w-b.w||b.h-a.h});
+   heightClustersNarrow=heightClustersNarrow.concat(clusterNarrow);
+  }
+  orders.push(heightClustersNarrow);
+ }
+ return orders;
+}
+function newPackingSheet(stock,c,index){
+ var x=c.margin,y=c.margin,w=stock.sw-2*c.margin,h=stock.sh-2*c.margin;
+ return {sw:stock.sw,sh:stock.sh,sheetGrain:'w',stockIndex:index,placed:[],free:[{x:x,y:y,w:w,h:h}]};
+}
+function pruneFreeRects(rects){
+ for(var i=rects.length-1;i>=0;i--){
+  if(rects[i].w<=0.01||rects[i].h<=0.01){rects.splice(i,1);continue;}
+  var removed=false;
+  for(var j=0;j<rects.length;j++){
+   if(i===j)continue;
+   var a=rects[i],b=rects[j];
+   if(a.x>=b.x-1e-7&&a.y>=b.y-1e-7&&a.x+a.w<=b.x+b.w+1e-7&&a.y+a.h<=b.y+b.h+1e-7){
+    rects.splice(i,1);removed=true;break;
+   }
+  }
+ }
+ if(rects.length>500){
+  rects.sort(function(a,b){return b.w*b.h-a.w*a.h});
+  rects.length=500;
+ }
+}
+function splitFreeRect(free,usedW,usedH,mode){
+ var rightW=free.w-usedW,bottomH=free.h-usedH,out=[];
+ if(mode==='vertical'){
+  if(rightW>0.01)out.push({x:free.x+usedW,y:free.y,w:rightW,h:free.h});
+  if(bottomH>0.01)out.push({x:free.x,y:free.y+usedH,w:usedW,h:bottomH});
+ }else{
+  if(rightW>0.01)out.push({x:free.x+usedW,y:free.y,w:rightW,h:usedH});
+  if(bottomH>0.01)out.push({x:free.x,y:free.y+usedH,w:free.w,h:bottomH});
+ }
+ return out;
+}
+function chooseSplitMode(free,usedW,usedH,c){
+ if(c.strategy==='width')return 'vertical';
+ if(c.strategy==='height')return 'horizontal';
+ var v=splitFreeRect(free,usedW,usedH,'vertical'),h=splitFreeRect(free,usedW,usedH,'horizontal');
+ function quality(a){
+  var largest=0,smallCount=0;
+  for(var i=0;i<a.length;i++){var area=a[i].w*a[i].h;if(area>largest)largest=area;if(Math.min(a[i].w,a[i].h)<Math.max(c.kerf*2,100))smallCount++;}
+  return largest-smallCount*100000;
+ }
+ return quality(v)>=quality(h)?'vertical':'horizontal';
+}
+function findBestPlacement(piece,sheets,c){
+ var opts=getPieceOrientations(piece,c),best=null;
+ for(var si=0;si<sheets.length;si++){
+  var sh=sheets[si];
+  for(var fi=0;fi<sh.free.length;fi++){
+   var f=sh.free[fi];
+   for(var oi=0;oi<opts.length;oi++){
+    var o=opts[oi],uw=o.w+c.kerf,uh=o.h+c.kerf;
+    if(uw>f.w+1e-7||uh>f.h+1e-7)continue;
+    var dw=f.w-uw,dh=f.h-uh,short=Math.min(dw,dh),long=Math.max(dw,dh),area=f.w*f.h-uw*uh;
+    var primary=c.strategy==='width'?Math.abs(dw):c.strategy==='height'?Math.abs(dh):short;
+    var secondary=c.strategy==='width'?Math.abs(dh):c.strategy==='height'?Math.abs(dw):area;
+    var score=primary*1000000+secondary*100+area;
+    if(!best||score<best.score)best={sheetIndex:si,freeIndex:fi,orientation:o,usedW:uw,usedH:uh,score:score};
+   }
+  }
+ }
+ return best;
+}
+function runPackingOrder(order,c){
+ var sheets=[],unplaced=[],nextStock=0,stock=c.inventory.slice();
+ if(!stock.length)stock=[{sw:c.sw,sh:c.sh,sheetGrain:'w'}];
+ function openNextSheet(){
+  if(nextStock<stock.length){sheets.push(newPackingSheet(stock[nextStock],c,nextStock));nextStock++;return true;}
+  if(autoAddSheets){var last=stock[stock.length-1]||{sw:c.sw,sh:c.sh};sheets.push(newPackingSheet(last,c,nextStock));nextStock++;return true;}
+  return false;
+ }
+ for(var pi=0;pi<order.length;pi++){
+  var piece=order[pi],candidate=findBestPlacement(piece,sheets,c);
+  while(!candidate&&openNextSheet())candidate=findBestPlacement(piece,sheets,c);
+  if(!candidate){unplaced.push(piece);continue;}
+  var sh=sheets[candidate.sheetIndex],free=sh.free[candidate.freeIndex],o=candidate.orientation;
+  var placed={
+   x:free.x,y:free.y,w:o.w,h:o.h,sourceW:piece.sourceW,sourceH:piece.sourceH,
+   sourceGrainAxis:piece.sourceGrainAxis,grainAxis:o.grainAxis,
+   sourceTapeW:piece.sourceTapeW,sourceTapeH:piece.sourceTapeH,
+   tapeW:o.tapeW,tapeH:o.tapeH,rotated:o.rotated,
+   groupId:piece.groupId,index:piece.index,id:piece.id,name:piece.name
+  };
+  sh.placed.push(placed);
+  var mode=chooseSplitMode(free,candidate.usedW,candidate.usedH,c);
+  var additions=splitFreeRect(free,candidate.usedW,candidate.usedH,mode);
+  sh.free.splice(candidate.freeIndex,1);
+  for(var ai=0;ai<additions.length;ai++)sh.free.push(additions[ai]);
+  pruneFreeRects(sh.free);
+ }
+ return {sheets:sheets,unplaced:unplaced};
+}
+function scorePacking(result,c){
+ var placed=0,usedArea=0,totalArea=0,largest=0,fragmentation=0;
+ for(var i=0;i<result.sheets.length;i++){
+  var sh=result.sheets[i];totalArea+=sh.sw*sh.sh;
+  for(var j=0;j<sh.placed.length;j++){placed++;usedArea+=sh.placed[j].w*sh.placed[j].h;}
+  for(var k=0;k<sh.free.length;k++){var a=sh.free[k].w*sh.free[k].h;if(a>largest)largest=a;if(Math.min(sh.free[k].w,sh.free[k].h)<150)fragmentation++;}
+ }
+ return {unplaced:result.unplaced.length,sheets:result.sheets.length,waste:totalArea-usedArea,largest:largest,fragmentation:fragmentation,placed:placed};
+}
+function optimizePacking(c){
+ var orders=makePieceOrders(c),best=null,bestScore=null;
+ for(var i=0;i<orders.length;i++){
+  var result=runPackingOrder(orders[i],c),score=scorePacking(result,c);
+  if(!best||score.unplaced<bestScore.unplaced||
+   (score.unplaced===bestScore.unplaced&&score.sheets<bestScore.sheets)||
+   (score.unplaced===bestScore.unplaced&&score.sheets===bestScore.sheets&&score.waste<bestScore.waste-1e-7)||
+   (score.unplaced===bestScore.unplaced&&score.sheets===bestScore.sheets&&Math.abs(score.waste-bestScore.waste)<1e-7&&score.largest>bestScore.largest)||
+   (score.unplaced===bestScore.unplaced&&score.sheets===bestScore.sheets&&Math.abs(score.waste-bestScore.waste)<1e-7&&Math.abs(score.largest-bestScore.largest)<1e-7&&score.fragmentation<bestScore.fragmentation)){
+   best=result;bestScore=score;
+  }
+ }
+ best.stats=bestScore;
+ return best;
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,function(x){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]})}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,function(x){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]})}
+function contrastingTapeColor(hex){
+ var value=String(hex||'#ffffff').replace('#','');
+ var r=parseInt(value.slice(0,2),16)/255,g=parseInt(value.slice(2,4),16)/255,b=parseInt(value.slice(4,6),16)/255;
+ function linear(v){return v<=0.04045?v/12.92:Math.pow((v+0.055)/1.055,2.4)}
+ var luminance=0.2126*linear(r)+0.7152*linear(g)+0.0722*linear(b);
+ return luminance>0.42?'#111827':'#ffffff';
+}
+function render(c,packed){
+ var partsFont=num(el('partsFont').value)||7;
+ var sheets=packed.sheets,used=0,html='<h2>3. Resultado da otimização</h2>';
+ /* Agrupa planos de corte idênticos; sheets.length continua sendo a quantidade física usada. */
+ var renderSheets=[],layoutMap={};
+ for(var ri=0;ri<sheets.length;ri++){
+  var rs=sheets[ri],partsSignature=[];
+  for(var rj=0;rj<rs.placed.length;rj++){
+   var rp=rs.placed[rj];
+   partsSignature.push([
+    Math.round(rp.x*1000)/1000,Math.round(rp.y*1000)/1000,
+    Math.round(rp.w*1000)/1000,Math.round(rp.h*1000)/1000,
+    Math.round(Number(rp.sourceW)*1000)/1000,Math.round(Number(rp.sourceH)*1000)/1000,
+    rp.grainAxis||'',rp.rotated?1:0,rp.tapeW||0,rp.tapeH||0
+   ].join(':'));
+  }
+  partsSignature.sort();
+  var signature=[rs.sw,rs.sh,rs.sheetGrain||'',partsSignature.join(';')].join('|');
+  if(layoutMap[signature]!==undefined)renderSheets[layoutMap[signature]].count++;
+  else{
+   layoutMap[signature]=renderSheets.length;
+   renderSheets.push({sheet:rs,count:1,firstPhysical:ri+1});
+  }
+ }
+ for(var i=0;i<sheets.length;i++)for(var j=0;j<sheets[i].placed.length;j++)used+=sheets[i].placed[j].w*sheets[i].placed[j].h;
+ var total=0,largestRemnant={w:0,h:0,area:0};
+ for(var ti=0;ti<sheets.length;ti++){
+  total+=sheets[ti].sw*sheets[ti].sh;
+  for(var ri2=0;ri2<sheets[ti].free.length;ri2++){
+   var rem=sheets[ti].free[ri2],remArea=rem.w*rem.h;
+   if(remArea>largestRemnant.area)largestRemnant={w:rem.w,h:rem.h,area:remArea};
+  }
+ }
+ var percent=total?100*used/total:0;
+ html+='<div class="stats"><div class="stat">Chapas utilizadas<b>'+sheets.length+'</b></div><div class="stat">Peças posicionadas<b>'+(c.list.length-packed.unplaced.length)+'</b></div><div class="stat">Peças não posicionadas<b>'+packed.unplaced.length+'</b></div><div class="stat">Aproveitamento bruto<b>'+fmt(percent)+'%</b></div><div class="stat">Maior sobra retangular<b>'+(largestRemnant.area?fmt(largestRemnant.w)+' s '+fmt(largestRemnant.h)+' mm':'—')+'</b><small>'+fmt(largestRemnant.area/1000000)+' m²</small></div><div class="stat">Área não ocupada<b>'+fmt((total-used)/1000000)+' m²</b></div></div>';
+ for(var s=0;s<renderSheets.length;s++){
+  var renderEntry=renderSheets[s],sh=renderEntry.sheet,sw=sh.sw,shh=sh.sh,sheetUsed=0,groups=[],groupOrder=[];
+  /* Uma referência por par de dimensões: largura E altura precisam coincidir. */
+  for(var j=0;j<sh.placed.length;j++){
+   var pp=sh.placed[j];sheetUsed+=pp.w*pp.h;
+   var sourceW=Number(pp.sourceW),sourceH=Number(pp.sourceH),groupIndex=-1;
+   for(var k=0;k<groups.length;k++){
+    var sameOrientation=groups[k].w===sourceW && groups[k].h===sourceH;
+     var reverseOrientation=groups[k].w===sourceH && groups[k].h===sourceW;
+     var groupHasTape=!!(groups[k].tapeW||groups[k].tapeH),pieceHasTape=!!(pp.sourceTapeW||pp.sourceTapeH);
+     var sameGrain=(groups[k].grainAxis||'')===(pp.sourceGrainAxis||'');
+     var bothWithoutGrain=!(groups[k].grainAxis||'') && !(pp.sourceGrainAxis||'');
+     if((sameOrientation && sameGrain && groups[k].tapeW===(pp.sourceTapeW||0) && groups[k].tapeH===(pp.sourceTapeH||0)) ||
+        (reverseOrientation && bothWithoutGrain && !groupHasTape && !pieceHasTape)){
+     groupIndex=k;
+     break;
+    }
+   }
+   if(groupIndex===-1){
+    groupIndex=groups.length;
+    groups.push({ref:String(groupIndex+1).padStart(3,'0'),w:sourceW,h:sourceH,grainAxis:pp.sourceGrainAxis||'',tapeW:pp.sourceTapeW||0,tapeH:pp.sourceTapeH||0,count:0});
+    groupOrder.push(groupIndex);
+   }
+   groups[groupIndex].count++;
+   pp.dimRef=groups[groupIndex].ref;
+  }
+  var projectTitle=el('projectName').value.trim();
+  var grainLabel=sh.sheetGrain==='w'?'Horizontal':(sh.sheetGrain==='h'?'Vertical':'Não definido');
+  html+='<div class="sheet"><div class="print-sheet-header">'+
+   '<div class="print-brand">Corte Simples CS|2D <span class="print-version">v3.39</span></div>'+
+   (projectTitle?'<div class="print-project">Projeto: '+escapeHtml(projectTitle)+'</div>':'')+
+   '<div class="print-info">Chapa: '+fmt(sw)+' × '+fmt(shh)+' mm'+
+   ' &nbsp;|&nbsp; Área útil (com margem descontada): '+fmt(sw-2*c.margin)+' × '+fmt(shh-2*c.margin)+' mm'+
+   ' &nbsp;|&nbsp; Corte: '+fmt(c.kerf)+' mm'+
+   ' &nbsp;|&nbsp; Margem por borda: '+fmt(c.margin)+' mm'+
+   ' &nbsp;|&nbsp; Veio: '+grainLabel+
+   ' &nbsp;|&nbsp; Chapa '+renderEntry.firstPhysical+' de '+sheets.length+
+   (renderEntry.count>1?' / '+renderEntry.count+'x':'')+'</div>'+
+   '</div><h3>Chapa '+(s+1)+' — '+sh.placed.length+' peças — '+fmt(sheetUsed/(sw*shh)*100)+'% de aproveitamento</h3><div class="sheet-layout"><div class="sheet-diagram">';
+  var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+(sw+360)+'" height="'+(shh+360)+'" viewBox="0 0 '+(sw+360)+' '+(shh+360)+'" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Plano de corte da chapa '+renderEntry.firstPhysical+' de '+sheets.length+'">'+
+   (renderEntry.count>1?(function(){var counterFont=num(el('fontMin').value)||40;var counterW=Math.max(70,counterFont*2.15),counterH=Math.max(42,counterFont*1.55);return '<g transform="translate(8 8)"><rect x="0" y="0" width="'+counterW+'" height="'+counterH+'" rx="8" fill="#111827" stroke="#ffffff" stroke-width="3"/><text x="'+(counterW/2)+'" y="'+(counterFont*1.15)+'" text-anchor="middle" font-size="'+counterFont+'" font-weight="700" fill="#ffffff">'+renderEntry.count+'x</text></g>'})():'')+
+   '<g transform="translate(180 180)"><rect x="0" y="0" width="'+sw+'" height="'+shh+'" fill="#e2e8f0"/>';
+  if(c.margin)svg+='<rect x="'+c.margin+'" y="'+c.margin+'" width="'+(sw-2*c.margin)+'" height="'+(shh-2*c.margin)+'" fill="#fff" stroke="#94a3b8" stroke-width="2"/>';
+  /* Desenha cada peça posicionada individualmente no plano de corte. */
+  for(var j=0;j<sh.placed.length;j++){
+   var p=sh.placed[j],colors=['#e6194b','#3cb44b','#4363d8','#f58231','#911eb4','#42d4f4','#f032e6','#bfef45','#fabed4','#469990','#dcbeff','#9a6324','#800000','#aaffc3','#808000','#000075','#a9a9a9','#e6beff','#ffe119','#0082c8','#d2f53c','#fdb462','#bc80bd','#fb8072'],fill=el('colorPieces').checked?(p.groupId?colors[(Number(p.groupId)-1)%colors.length]:colors[p.index%colors.length]):'#ffffff';var tapeStroke=el('colorPieces').checked?contrastingTapeColor(fill):'#334155';
+   svg+='<rect x="'+p.x+'" y="'+p.y+'" width="'+p.w+'" height="'+p.h+'" fill="'+fill+'" stroke="#334155" stroke-width="2"/>';
+   /* Fitamento: linhas internas paralelas às bordas selecionadas. */
+   var tapeInset=Math.max(18,Math.min(45,Math.min(p.w,p.h)*0.08));
+   if(p.tapeW===1||p.tapeW===2){
+    var tapeY=p.y+tapeInset;
+    svg+='<line x1="'+(p.x+tapeInset)+'" y1="'+tapeY+'" x2="'+(p.x+p.w-tapeInset)+'" y2="'+tapeY+'" stroke="'+tapeStroke+'" stroke-width="8" stroke-linecap="round"/>';
+    if(p.tapeW===2){var tapeY2=p.y+p.h-tapeInset;svg+='<line x1="'+(p.x+tapeInset)+'" y1="'+tapeY2+'" x2="'+(p.x+p.w-tapeInset)+'" y2="'+tapeY2+'" stroke="'+tapeStroke+'" stroke-width="8" stroke-linecap="round"/>'}
+   }
+   if(p.tapeH===1||p.tapeH===2){
+    var tapeX=p.x+tapeInset;
+    svg+='<line x1="'+tapeX+'" y1="'+(p.y+tapeInset)+'" x2="'+tapeX+'" y2="'+(p.y+p.h-tapeInset)+'" stroke="'+tapeStroke+'" stroke-width="8" stroke-linecap="round"/>';
+    if(p.tapeH===2){var tapeX2=p.x+p.w-tapeInset;svg+='<line x1="'+tapeX2+'" y1="'+(p.y+tapeInset)+'" x2="'+tapeX2+'" y2="'+(p.y+p.h-tapeInset)+'" stroke="'+tapeStroke+'" stroke-width="8" stroke-linecap="round"/>'}
+   }
+   /* No desenho entram somente as dimensões. Se não couberem legivelmente, usa-se a referência da lista. */
+   var dimText=fmtMeasure(p.w)+' × '+fmtMeasure(p.h),fontMax=82,fontMin=num(el('fontMin').value)||40,pad=24;
+   var normalFont=Math.min(fontMax,(p.w-pad)/(dimText.length*.60),(p.h-pad)/1.35);
+   var rotatedFont=Math.min(fontMax,(p.h-pad)/(dimText.length*.60),(p.w-pad)/1.35);
+   var useRotated=rotatedFont>normalFont,maxFitFont=useRotated?rotatedFont:normalFont;
+   /* O valor escolhido passa a ser o tamanho desejado da fonte; só reduzimos
+      quando necessário para caber. Se nem o mínimo couber, mostramos a referência. */
+   var chosenFont=Math.min(fontMin,maxFitFont);
+   if(maxFitFont>=fontMin){
+    if(useRotated){svg+='<text x="'+(p.x+p.w/2)+'" y="'+(p.y+p.h/2)+'" transform="rotate(-90 '+(p.x+p.w/2)+' '+(p.y+p.h/2)+')" font-size="'+chosenFont+'" font-weight="700" text-anchor="middle" dominant-baseline="middle" fill="#0f172a">'+dimText+'</text>'}
+    else{svg+='<text x="'+(p.x+p.w/2)+'" y="'+(p.y+p.h/2)+'" font-size="'+chosenFont+'" font-weight="700" text-anchor="middle" dominant-baseline="middle" fill="#0f172a">'+dimText+'</text>'}
+   }else{var refFont=Math.min(92,Math.max(54,Math.min(p.w,p.h)*.42));svg+='<text x="'+(p.x+p.w/2)+'" y="'+(p.y+p.h/2)+'" font-size="'+refFont+'" font-weight="700" text-anchor="middle" dominant-baseline="middle" fill="#0f172a">'+String(p.dimRef).replace(/^0+/, '')+'</text>'}
+   /* Indicador do veio: pequeno e junto à borda superior/esquerda,
+      fora do centro reservado para as dimensões da peça. */
+   if(sh.sheetGrain&&p.grainAxis){
+    var gLen=Math.max(18,Math.min(58,(p.grainAxis==='w'?p.w:p.h)*.22));
+    /* Afasta o indicador da borda e da linha de fitamento.
+       Usa o recuo do fitamento como referência, mantendo uma folga adicional. */
+    var gPad=Math.max(24,Math.min(65,tapeInset+20));
+    if(p.grainAxis==='w'){
+     var gx1=p.x+gPad,gy1=p.y+gPad+5,gx2=gx1+Math.min(gLen,Math.max(8,p.w-2*gPad));
+     svg+='<g stroke="#166534" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="'+gx1+'" y1="'+gy1+'" x2="'+gx2+'" y2="'+gy1+'"/><path d="M '+(gx2-12)+' '+(gy1-9)+' L '+gx2+' '+gy1+' L '+(gx2-12)+' '+(gy1+9)+'"/></g>';
+    }else{
+     var vx=p.x+gPad+5,vy1=p.y+gPad,vy2=vy1+Math.min(gLen,Math.max(8,p.h-2*gPad));
+     svg+='<g stroke="#166534" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="'+vx+'" y1="'+vy1+'" x2="'+vx+'" y2="'+vy2+'"/><path d="M '+(vx-9)+' '+(vy2-12)+' L '+vx+' '+vy2+' L '+(vx+9)+' '+(vy2-12)+'"/></g>';
+    }
+   }
+  }
+  /* Sobras: usa o mesmo padrão tipográfico das peças. Quando a medida não cabe,
+     mostra apenas a referência S# no desenho e detalha a dimensão na lista. */
+  var remnantRefs=[];
+  if(sh.free && sh.free.length){
+   for(var fi=0;fi<sh.free.length;fi++){
+    var fr=sh.free[fi];
+    if(fr.w<=0||fr.h<=0)continue;
+    var remRef=String(groups.length+remnantRefs.length+1).padStart(3,'0'),remDrawRef='S'+(remnantRefs.length+1);
+    var remText=fmtMeasure(fr.w)+' s '+fmtMeasure(fr.h),remFontMax=82,remFontMin=num(el('fontMin').value)||40,remPad=24;
+    var remNormal=Math.min(remFontMax,(fr.w-remPad)/(remText.length*.60),(fr.h-remPad)/1.35);
+    var remRotated=Math.min(remFontMax,(fr.h-remPad)/(remText.length*.60),(fr.w-remPad)/1.35);
+    var remUseRotated=remRotated>remNormal,remFitFont=remUseRotated?remRotated:remNormal;
+    var remChosenFont=Math.min(remFontMin,remFitFont);
+    var remCx=fr.x+fr.w/2,remCy=fr.y+fr.h/2;
+    svg+='<g class="remnant-label">'+
+      '<rect x="'+fr.x+'" y="'+fr.y+'" width="'+fr.w+'" height="'+fr.h+'" fill="#fef3c7" fill-opacity="0.22" stroke="#b45309" stroke-width="3" stroke-dasharray="14 10"/>';
+    if(remFitFont>=remFontMin){
+     if(remUseRotated){svg+='<text x="'+remCx+'" y="'+remCy+'" transform="rotate(-90 '+remCx+' '+remCy+')" font-size="'+remChosenFont+'" font-weight="700" text-anchor="middle" dominant-baseline="middle" fill="#0f172a">'+remText+'</text>'}
+     else{svg+='<text x="'+remCx+'" y="'+remCy+'" font-size="'+remChosenFont+'" font-weight="700" text-anchor="middle" dominant-baseline="middle" fill="#0f172a">'+remText+'</text>'}
+    }else{
+     var remRefFont=Math.min(92,Math.max(54,Math.min(fr.w,fr.h)*.42));
+     svg+='<text x="'+remCx+'" y="'+remCy+'" font-size="'+remRefFont+'" font-weight="700" text-anchor="middle" dominant-baseline="middle" fill="#0f172a">'+remDrawRef+'</text>';
+    }
+    remnantRefs.push({ref:remRef,w:fr.w,h:fr.h});
+    svg+='</g>';
+   }
+  }
+  /* Cotas da área útil ficam fora do contorno físico da chapa. */
+  var usableW=sw-2*c.margin,usableH=shh-2*c.margin,ux1=c.margin,ux2=sw-c.margin,uy1=c.margin,uy2=shh-c.margin,dimY=-58,dimX=-58;
+  var dimStroke='#111827',dimText='#111827',tick=16;
+  svg+='<g fill="none" stroke="'+dimStroke+'" stroke-width="4">'+
+   '<line x1="'+ux1+'" y1="'+uy1+'" x2="'+ux1+'" y2="'+dimY+'"/>'+
+   '<line x1="'+ux2+'" y1="'+uy1+'" x2="'+ux2+'" y2="'+dimY+'"/>'+
+   '<line x1="'+ux1+'" y1="'+dimY+'" x2="'+ux2+'" y2="'+dimY+'"/>'+
+   '<path d="M '+(ux1+tick)+' '+(dimY-tick/2)+' L '+ux1+' '+dimY+' L '+(ux1+tick)+' '+(dimY+tick/2)+'"/>'+
+   '<path d="M '+(ux2-tick)+' '+(dimY-tick/2)+' L '+ux2+' '+dimY+' L '+(ux2-tick)+' '+(dimY+tick/2)+'"/>'+
+   '<line x1="'+ux1+'" y1="'+uy1+'" x2="'+dimX+'" y2="'+uy1+'"/>'+
+   '<line x1="'+ux1+'" y1="'+uy2+'" x2="'+dimX+'" y2="'+uy2+'"/>'+
+   '<line x1="'+dimX+'" y1="'+uy1+'" x2="'+dimX+'" y2="'+uy2+'"/>'+
+   '<path d="M '+(dimX-tick/2)+' '+(uy1+tick)+' L '+dimX+' '+uy1+' L '+(dimX+tick/2)+' '+(uy1+tick)+'"/>'+
+   '<path d="M '+(dimX-tick/2)+' '+(uy2-tick)+' L '+dimX+' '+uy2+' L '+(dimX+tick/2)+' '+(uy2-tick)+'"/>'+
+   '</g>'+
+   '<g fill="'+dimText+'" font-size="56" font-weight="700">'+
+   '<text x="'+((ux1+ux2)/2)+'" y="'+(dimY-13)+'" text-anchor="middle">'+fmt(usableW)+' mm</text>'+
+   '<text x="'+(dimX-17)+'" y="'+((uy1+uy2)/2)+'" text-anchor="middle" transform="rotate(-90 '+(dimX-17)+' '+((uy1+uy2)/2)+')">'+fmt(usableH)+' mm</text>'+
+   '</g>';
+   /* Indicador do veio abaixo da chapa, com linha orientada conforme o sentido. */
+   if(sh.sheetGrain==='w'){
+    var grainY=shh+72,grainX1=sw/2-130,grainX2=sw/2+130;
+    svg+='<g stroke="#475569" stroke-width="8" fill="none" stroke-linecap="round"><line x1="'+grainX1+'" y1="'+grainY+'" x2="'+grainX2+'" y2="'+grainY+'"/><path d="M '+(grainX1+22)+' '+(grainY-16)+' L '+grainX1+' '+grainY+' L '+(grainX1+22)+' '+(grainY+16)+' M '+(grainX2-22)+' '+(grainY-16)+' L '+grainX2+' '+grainY+' L '+(grainX2-22)+' '+(grainY+16)+'"/></g>';
+    svg+='<text x="'+(sw/2)+'" y="'+(shh+150)+'" font-size="34" font-weight="700" text-anchor="middle" fill="#475569">VEIO HORIZONTAL</text>';
+   }else if(sh.sheetGrain==='h'){
+    var grainX=sw/2,grainY1=shh+24,grainY2=shh+124;
+    svg+='<g stroke="#475569" stroke-width="8" fill="none" stroke-linecap="round"><line x1="'+grainX+'" y1="'+grainY1+'" x2="'+grainX+'" y2="'+grainY2+'"/><path d="M '+(grainX-16)+' '+(grainY1+22)+' L '+grainX+' '+grainY1+' L '+(grainX+16)+' '+(grainY1+22)+' M '+(grainX-16)+' '+(grainY2-22)+' L '+grainX+' '+grainY2+' L '+(grainX+16)+' '+(grainY2-22)+'"/></g>';
+    svg+='<text x="'+(sw/2)+'" y="'+(shh+165)+'" font-size="34" font-weight="700" text-anchor="middle" fill="#475569">VEIO VERTICAL</text>';
+   }
+   svg+='</g></svg><p class="print-hint">As cotas externas indicam a área útil da chapa, já descontadas as margens. As sobras são identificadas por dimensões e área diretamente no desenho. Referências no desenho correspondem à lista de peças ao lado.</p></div>';
+  html+=svg;
+  html+='<div class="sheet-parts"><h4 style="font-size:'+partsFont+'pt !important">Peças deste plano — dimensões agrupadas</h4><div class="dimension-columns">';
+  var columnCount=4,columnsHtml=['','','',''];
+  /* Distribui referências únicas entre as cinco colunas; a quantidade fica na mesma linha. */
+  for(var gi=0;gi<groupOrder.length;gi++){
+   var g=groups[groupOrder[gi]],pieceColumn=gi%columnCount;
+   columnsHtml[pieceColumn]+='<tr class="piece-row"><td style="font-size:'+partsFont+'pt !important"><b>'+String(g.ref).replace(/^0+/, '')+'</b></td><td style="font-size:'+partsFont+'pt !important">'+formatListMeasure(g.w)+'x'+formatListMeasure(g.h)+(g.tapeW||g.tapeH?' <span style="color:#b45309;font-weight:700">'+(g.tapeW||0)+'f'+(g.tapeH||0)+'</span>':'')+'</td><td style="font-size:'+partsFont+'pt !important">'+g.count+'</td></tr>';
+  }
+  for(var ri=0;ri<remnantRefs.length;ri++){
+   var rr=remnantRefs[ri],remColumn=ri%columnCount;
+   columnsHtml[remColumn]+='<tr class="piece-row remnant-row"><td style="font-size:'+partsFont+'pt !important"><b>'+String(rr.ref).replace(/^0+/, '')+'</b></td><td style="font-size:'+partsFont+'pt !important">'+formatListMeasure(rr.w)+' s '+formatListMeasure(rr.h)+'</td><td style="font-size:'+partsFont+'pt !important">▱</td></tr>';
+  }
+  for(var col=0;col<columnCount;col++){
+   html+='<table class="dimension-column"><thead><tr><th style="font-size:'+partsFont+'pt !important">Ref.</th><th style="font-size:'+partsFont+'pt !important">Medidas</th><th style="font-size:'+partsFont+'pt !important">Qtd.</th></tr></thead><tbody>'+columnsHtml[col]+'</tbody></table>';
+  }
+  html+='</div></div></div>';
+ }
+ if(packed.unplaced.length){var ug={};for(var ui=0;ui<packed.unplaced.length;ui++){var up=packed.unplaced[ui],uk=up.name+'|'+up.w+'|'+up.h+'|'+up.grainAxis;if(!ug[uk])ug[uk]={name:up.name,w:up.w,h:up.h,q:0,grainAxis:up.grainAxis};ug[uk].q++}html+='<div class="sheet unplaced-report"><h3>Relatório de peças não posicionadas</h3><p>Estas peças não couberam no estoque de chapas cadastrado e não foram incluídas nos planos.</p><table><thead><tr><th>Descrição</th><th>Dimensões (mm)</th><th>Qtd. não posicionada</th><th>Motivo</th></tr></thead><tbody>';Object.keys(ug).forEach(function(k){var u=ug[k],reason='Não houve espaço disponível nas chapas cadastradas';if(!pieceFitsSomeOrientation(u,c,c.inventory.reduce(function(mx,x){return Math.max(mx,x.sw-2*c.margin)},0),c.inventory.reduce(function(mx,x){return Math.max(mx,x.sh-2*c.margin)},0)))reason='Dimensão ou orientação incompatível com as chapas disponíveis';html+='<tr><td>'+escapeHtml(u.name)+'</td><td>'+fmt(u.w)+' × '+fmt(u.h)+'</td><td>'+u.q+'</td><td>'+reason+'</td></tr>'});html+='</tbody></table></div>'}
+ html+='<p class="note">O resultado é heurístico; confira cortes, sobras e restrições da máquina antes da produção.</p>';
+ result.innerHTML=html;
+}
+// O cadastro rápido é a entrada principal; o estoque de chapas é finito.
+})();
+</script>
+</body>
+</html>
